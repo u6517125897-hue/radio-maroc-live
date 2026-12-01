@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0F1115; --side:#15181E; --card:#1C2027; --card-2:#232833; --line:#2A303B;
@@ -126,6 +126,43 @@ body.playing .eq span{animation:eq .9s infinite ease-in-out}
 .feat .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
 .feat .cta p{margin:0;color:var(--ink-2)}
 
+/* ---------- OneLanguage (partner ad) ---------- */
+.ol{--ol-navy:#0A1628;--ol-navy-2:#112240;--ol-gold:#D4AF70;--ol-gold-l:#E8C988;--ol-beige:#F8F4EC;--ol-grey:#8899AA;
+  position:relative;margin-top:40px;border-radius:20px;overflow:hidden;color:var(--ol-beige);
+  background:radial-gradient(90% 120% at 100% 0%,#1E3A5F 0%,var(--ol-navy-2) 40%,var(--ol-navy) 100%);border:1px solid #2A3F5E;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:28px;padding:30px 30px 28px}
+.ol .tag{position:absolute;top:12px;right:14px;border-color:#3A5070;color:var(--ol-gold)}
+.ol-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ol-brand img{width:46px;height:46px;border-radius:11px;border:1px solid #2A3F5E}
+.ol-brand b{display:block;font:700 20px "Playfair Display",Georgia,serif;letter-spacing:.01em}
+.ol-brand span{font-size:12.5px;color:var(--ol-gold);font-style:italic}
+.ol h2{font:900 clamp(24px,3vw,36px)/1.12 "Playfair Display",Georgia,serif;margin:0 0 12px;letter-spacing:-.01em}
+.ol h2 em{font-style:normal;color:var(--ol-gold)}
+.ol p.lead{margin:0 0 18px;color:#C9D2DD;max-width:520px}
+.ol-levels{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.ol-levels span{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 18px "Playfair Display",Georgia,serif;color:var(--ol-navy);background:var(--ol-gold)}
+.ol-levels span:nth-child(2){background:var(--ol-gold-l)}
+.ol-levels span:nth-child(3){background:#F1DDB4}
+.ol-levels span:nth-child(4){background:var(--ol-beige)}
+.ol-cta{display:flex;gap:10px;flex-wrap:wrap}
+.ol-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;border:1.5px solid var(--ol-gold);color:var(--ol-gold)}
+.ol-btn.main{background:var(--ol-gold);color:var(--ol-navy)}
+.ol-btn:hover{filter:brightness(1.08)}
+.ol-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;align-self:center}
+.ol-facts li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid #23395A;border-radius:12px;padding:12px 14px}
+.ol-facts .ic{font-size:20px;line-height:1.2}
+.ol-facts b{display:block;font-size:14px;color:var(--ol-beige)}
+.ol-facts small{display:block;font-size:12.5px;color:var(--ol-grey);line-height:1.4}
+/* small sidebar card */
+.ol-mini{display:flex;gap:10px;align-items:center;background:#0A1628;border:1px solid #2A3F5E;border-radius:var(--radius);padding:12px}
+.ol-mini img{width:38px;height:38px;border-radius:9px;flex:none}
+.ol-mini b{display:block;font:700 14px "Playfair Display",Georgia,serif;color:#F8F4EC}
+.ol-mini span{display:block;font-size:12px;color:#D4AF70;line-height:1.35}
+@media (max-width:900px){
+  .ol{grid-template-columns:1fr;padding:24px 18px}
+  aside.side .ol-mini{display:none}
+}
+
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer nav{display:flex;gap:14px}
 footer a:hover{color:var(--ink)}
@@ -210,7 +247,11 @@ body.playing .p-now small{color:var(--live)}
       <p>FitnessNoobies : votre coach sport gratuit pour débuter.</p>
       <div data-badges></div>
     </div>
-    <div class="side-foot"><span class="tag">Pub</span> <span style="color:var(--ink-3);font-size:12px">Ce site est offert par FitnessNoobies.</span></div>
+    <a class="ol-mini ol-link" href="https://onelanguage.vercel.app/" aria-label="OneLanguage, cours d'allemand en ligne">
+      <img src="img/onelanguage.png" alt="">
+      <span><b>OneLanguage</b>Cours d'allemand en ligne · A1–B2</span>
+    </a>
+    <div class="side-foot"><span class="tag">Pub</span> <span style="color:var(--ink-3);font-size:12px">Ce site est offert par FitnessNoobies et OneLanguage.</span></div>
   </aside>
 
   <main>
@@ -245,6 +286,27 @@ body.playing .p-now small{color:var(--live)}
     <ul class="grid" id="grid" aria-live="polite"></ul>
     <p class="empty" id="empty" hidden>Aucune radio trouvée.</p>
 
+    <!-- Partner ad: OneLanguage (German courses) -->
+    <section class="ol" aria-label="Publicité OneLanguage">
+      <span class="tag">Pub</span>
+      <div>
+        <div class="ol-brand"><img src="img/onelanguage.png" alt="Logo OneLanguage"><div><b>OneLanguage</b><span>Zusammenkönner — Experts Ensemble</span></div></div>
+        <h2>Apprenez l'allemand<br><em>depuis le Maroc.</em></h2>
+        <p class="lead">Cours d'allemand 100% en ligne avec un tuteur diplômé d'Allemagne qui y vit depuis des années. Pour vos études (Studium), une formation (Ausbildung) ou simplement pour apprendre une nouvelle langue.</p>
+        <div class="ol-levels" aria-label="Niveaux"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+        <div class="ol-cta">
+          <a class="ol-btn main ol-link" href="https://onelanguage.vercel.app/#booking">Réserver ma place →</a>
+          <a class="ol-btn ol-link" href="https://onelanguage.vercel.app/">En savoir plus</a>
+        </div>
+      </div>
+      <ul class="ol-facts">
+        <li><span class="ic">🌐</span><div><b>100% en ligne</b><small>Aucune présence requise. Internet + smartphone ou laptop.</small></div></li>
+        <li><span class="ic">🗓️</span><div><b>A1 / A2 · Lun–Jeu · 20h–22h</b><small>Cours du soir en petits groupes.</small></div></li>
+        <li><span class="ic">📚</span><div><b>B1 / B2 · Sam &amp; Dim · 12h–16h30</b><small>Cours du week-end.</small></div></li>
+        <li><span class="ic">🎓</span><div><b>Préparation Goethe &amp; ÖSD</b><small>Préparation intensive aux examens officiels.</small></div></li>
+      </ul>
+    </section>
+
     <!-- Ad 3: features -->
     <section class="feat" aria-label="Découvrir FitnessNoobies">
       <div class="section-head"><h2>Votre musique, votre séance</h2><span class="tag">Pub</span></div>
@@ -257,7 +319,7 @@ body.playing .p-now small{color:var(--live)}
     </section>
 
     <footer>
-      <span>© <span id="yr"></span> Radio Maroc Live · offert par FitnessNoobies. Les flux et logos appartiennent à leurs radios.</span>
+      <span>© <span id="yr"></span> Radio Maroc Live · offert par FitnessNoobies &amp; OneLanguage. Les flux et logos appartiennent à leurs radios.</span>
       <nav>
         <a href="https://claude.ai/artifact/7qQhTGBZwP8G1PY57QCUWc">Confidentialité</a>
         <a href="https://claude.ai/artifact/T1BarDcZgRP69ZyGvUstG7">Conditions</a>
@@ -289,6 +351,9 @@ body.playing .p-now small{color:var(--live)}
 <script>
 /* ===== Settings you can edit ===== */
 const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=radio-site&mt=8";
+
+// OneLanguage links get this tag so visits from the radio site can be recognised.
+const ONELANGUAGE_REF = "utm_source=radio-maroc-live&utm_medium=referral";
 
 // Categories in the side menu.
 const BANDS = [
@@ -344,6 +409,10 @@ const audio = $("#audio"), grid = $("#grid"), statusEl = $("#status");
 document.querySelectorAll("[data-badges]").forEach(el => el.replaceWith($("#badgesTpl").content.cloneNode(true)));
 document.querySelectorAll(".store").forEach(a => { a.href = APP_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
 $("#yr").textContent = new Date().getFullYear();
+document.querySelectorAll(".ol-link").forEach(a => {
+  const [base, hash] = a.getAttribute("href").split("#");
+  a.href = `${base}?${ONELANGUAGE_REF}${hash ? "#" + hash : ""}`; a.target = "_blank"; a.rel = "noopener";
+});
 
 function safeGet(k){ try { return localStorage.getItem(k); } catch { return null; } }
 function safeSet(k,v){ try { localStorage.setItem(k,v); } catch {} }
