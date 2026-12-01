@@ -18,9 +18,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          INDEX: ${{ github.event.inputs.index }}
         run: |
-          if [ -n "${{ github.event.inputs.index }}" ]; then
-            python3 telegram/post.py --index "${{ github.event.inputs.index }}"
-          else
-            python3 telegram/post.py
-          fi
+          if [ -n "$INDEX" ]; then python3 telegram/post.py --index "$INDEX"; else python3 telegram/post.py; fi
