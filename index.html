@@ -40,6 +40,7 @@ button{font:inherit;color:inherit}
 /* ---------- layout: ad rail (left) + content ---------- */
 .layout{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:100vh}
 aside.rail{background:var(--rail);border-right:1px solid var(--line-2);padding:26px 22px calc(var(--player-h) + 24px);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+aside.rail>*{flex-shrink:0}
 .rail-head{display:flex;align-items:center;gap:10px;color:var(--ink-3)}
 .rail-head::after{content:"";flex:1;height:1px;background:var(--line-2)}
 main{padding:28px 40px 40px;min-width:0;max-width:1240px}
@@ -64,6 +65,10 @@ main{padding:28px 40px 40px;min-width:0;max-width:1240px}
 .ad-ol .lv span{flex:1;text-align:center;font:700 13px "Playfair Display",Georgia,serif;color:#0A1628;background:#D4AF70;border-radius:7px;padding:6px 0}
 .ad-ol .lv span:nth-child(n+3){background:#E8C988}
 .ad-ol .go{display:block;text-align:center;background:#D4AF70;color:#0A1628;font-weight:700;font-size:14px;border-radius:999px;padding:10px}
+.tg{display:none;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--ink-2)}
+.tg svg{width:30px;height:30px;flex:none}
+.tg b{display:block;color:var(--ink);font-size:14px}
+.tg.on{display:flex}
 .rail-note{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:auto}
 
 /* store badges */
@@ -286,6 +291,11 @@ body.playing .p-now small{color:#E7896F}
       <span class="go">Réserver ma place →</span>
     </a>
 
+    <a class="tg tg-link" href="#" aria-label="Rejoindre la chaîne Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M5.4 11.8 17 7.3c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9z"/></svg>
+      <span><b>Rejoignez-nous sur Telegram</b>La station du jour + astuces sport</span>
+    </a>
+
     <p class="rail-note">Radio Maroc Live est gratuit grâce à nos partenaires.</p>
   </aside>
 
@@ -356,6 +366,7 @@ body.playing .p-now small{color:#E7896F}
     <footer>
       <span>© <span id="yr"></span> Radio Maroc Live · offert par FitnessNoobies &amp; OneLanguage. Les flux et logos appartiennent à leurs radios.</span>
       <nav>
+        <a class="tg-link tg-foot" href="#" hidden>Telegram</a>
         <a href="https://claude.ai/artifact/7qQhTGBZwP8G1PY57QCUWc">Confidentialité</a>
         <a href="https://claude.ai/artifact/T1BarDcZgRP69ZyGvUstG7">Conditions</a>
         <a href="https://claude.ai/artifact/DSMYX9y2WDFkAoW8aV1mcM">Support</a>
@@ -386,6 +397,9 @@ body.playing .p-now small{color:#E7896F}
 <script>
 /* ===== Settings you can edit ===== */
 const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=radio-site&mt=8";
+
+// Telegram channel link, e.g. "https://t.me/radiomarocLive". Empty = Telegram links stay hidden.
+const TELEGRAM_URL = "";
 
 // OneLanguage links get this tag so visits from the radio site can be recognised.
 const ONELANGUAGE_REF = "utm_source=radio-maroc-live&utm_medium=referral";
@@ -444,6 +458,9 @@ const audio = $("#audio"), grid = $("#grid"), statusEl = $("#status");
 document.querySelectorAll("[data-badges]").forEach(el => el.replaceWith($("#badgesTpl").content.cloneNode(true)));
 document.querySelectorAll(".store").forEach(a => { a.href = APP_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
 $("#yr").textContent = new Date().getFullYear();
+if (TELEGRAM_URL) document.querySelectorAll(".tg-link").forEach(a => {
+  a.href = TELEGRAM_URL; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; a.classList.add("on");
+});
 document.querySelectorAll(".ol-link").forEach(a => {
   const [base, hash] = a.getAttribute("href").split("#");
   a.href = `${base}?${ONELANGUAGE_REF}${hash ? "#" + hash : ""}`; a.target = "_blank"; a.rel = "noopener";

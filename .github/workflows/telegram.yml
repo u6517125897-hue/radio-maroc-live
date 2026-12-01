@@ -1,0 +1,26 @@
+name: Telegram daily post
+on:
+  schedule:
+    - cron: "23 17 * * *"   # every day 17:23 UTC = 18:23 in Morocco
+  workflow_dispatch:
+    inputs:
+      index:
+        description: "Post number to send (empty = today's post)"
+        required: false
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send today's post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "${{ github.event.inputs.index }}" ]; then
+            python3 telegram/post.py --index "${{ github.event.inputs.index }}"
+          else
+            python3 telegram/post.py
+          fi
