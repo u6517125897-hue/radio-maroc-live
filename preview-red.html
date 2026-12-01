@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Maroc Live · Rouge</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Écoutez 25 radios marocaines en direct et gratuitement. Présenté par FitnessNoobies, l'app de sport pour débutants.">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1EA; --surface:#FFFFFF; --rail:#EAE3D7; --line:#E1D9CB; --line-2:#D3C9B8;
+  --ink:#16171B; --ink-2:#55585F; --ink-3:#8A8D94;
+  --accent:#A51C24; --accent-2:#7E141B; --accent-soft:#F6E4E2; --live:#A51C24;
+  --fn:#22C55E;
+  --radius:12px; --rail-w:300px; --player-h:76px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;padding-bottom:calc(var(--player-h) + 24px);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- layout: ad rail (left) + content ---------- */
+.layout{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:100vh}
+aside.rail{background:var(--rail);border-right:1px solid var(--line-2);padding:26px 22px calc(var(--player-h) + 24px);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.rail-head{display:flex;align-items:center;gap:10px;color:var(--ink-3)}
+.rail-head::after{content:"";flex:1;height:1px;background:var(--line-2)}
+main{padding:28px 40px 40px;min-width:0;max-width:1240px}
+
+/* ---------- ad cards in the rail ---------- */
+.ad-fn{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(22,23,27,.04),0 8px 24px -12px rgba(22,23,27,.18)}
+.ad-fn .shot{height:210px;overflow:hidden;background:linear-gradient(160deg,#0F3D33,#0A2721);display:flex;justify-content:center;padding-top:18px}
+.ad-fn .shot img{width:150px;border-radius:20px 20px 0 0;border:5px solid #0A0B0D;border-bottom:0;object-fit:cover;object-position:top;height:192px}
+.ad-fn .body{padding:16px 16px 18px}
+.ad-id{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ad-id img{width:36px;height:36px;border-radius:9px}
+.ad-id b{display:block;font-size:15px;line-height:1.2}
+.ad-id small{display:block;font-size:12px;color:var(--ink-3)}
+.ad-fn p{margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+.ad-ol{background:#0A1628;color:#F8F4EC;border-radius:16px;padding:18px;border:1px solid #1E3A5F}
+.ad-ol .ad-id small{color:#D4AF70;font-style:italic}
+.ad-ol .ad-id b{font:700 16px "Playfair Display",Georgia,serif}
+.ad-ol h3{font:700 20px/1.2 "Playfair Display",Georgia,serif;margin:6px 0 8px}
+.ad-ol h3 em{font-style:normal;color:#D4AF70}
+.ad-ol p{margin:0 0 14px;font-size:13px;color:#B8C3D0}
+.ad-ol .lv{display:flex;gap:6px;margin-bottom:14px}
+.ad-ol .lv span{flex:1;text-align:center;font:700 13px "Playfair Display",Georgia,serif;color:#0A1628;background:#D4AF70;border-radius:7px;padding:6px 0}
+.ad-ol .lv span:nth-child(n+3){background:#E8C988}
+.ad-ol .go{display:block;text-align:center;background:#D4AF70;color:#0A1628;font-weight:700;font-size:14px;border-radius:999px;padding:10px}
+.rail-note{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:auto}
+
+/* store badges */
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #000;border-radius:9px;padding:6px 12px 6px 10px;color:#fff;line-height:1.05;text-align:left;min-width:132px}
+.badge svg{width:20px;height:20px;flex:none}
+.badge small{display:block;font-size:9px;font-weight:500}
+.badge b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.badge.soon{background:transparent;color:var(--ink-3);border-color:var(--line-2);cursor:default}
+.badge.soon svg{opacity:.5}
+.on-dark .badge{border-color:#3A3F47}
+.on-dark .badge.soon{color:#9AA3AE;border-color:rgba(255,255,255,.18)}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:2px solid var(--accent)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font:600 24px/1 var(--serif);letter-spacing:-.01em}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:4px 10px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+body.playing .live{color:var(--live);border-color:rgba(180,67,44,.35)}
+body.playing .live i{background:var(--live);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:42px;width:min(340px,100%)}
+.search svg{width:17px;height:17px;color:var(--ink-3);flex:none}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit}
+.search input::placeholder{color:var(--ink-3)}
+
+.intro{padding:34px 0 26px}
+h1{font:500 clamp(32px,4.4vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{color:var(--ink-2);margin:0;max-width:560px;font-size:16px}
+
+/* ---------- FitnessNoobies banner ---------- */
+.promo{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:10px;align-items:end;background:linear-gradient(120deg,#0F3D33 0%,#0B2D26 60%,#0A2420 100%);color:#F3F1EC;border-radius:18px;padding:30px 32px 0;margin-bottom:36px;overflow:hidden}
+.promo .tag{position:absolute;top:14px;right:18px;color:rgba(243,241,236,.55)}
+.promo .copy{padding-bottom:30px}
+.promo h2{font:500 clamp(24px,2.8vw,34px)/1.12 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.promo h2 em{font-style:italic;color:#86E3AE}
+.promo p{color:#C4D3CC;margin:0 0 18px;max-width:460px}
+.promo ul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#DDE7E2}
+.promo li::before{content:"—";color:#86E3AE;margin-right:6px}
+.promo .phone{justify-self:center;width:min(200px,100%);height:240px;border:7px solid #07090B;border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden}
+
+/* ---------- tabs ---------- */
+.list-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{background:none;border:0;padding:0 0 12px;cursor:pointer;color:var(--ink-2);font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:baseline}
+.nav button:hover{color:var(--ink)}
+.nav button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.nav .count{font-size:11.5px;color:var(--ink-3);font-weight:500}
+#listCount{font-size:12.5px;color:var(--ink-3);padding-bottom:12px;white-space:nowrap}
+#listTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- station grid ---------- */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.st{position:relative}
+.st-btn{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.logo{position:relative;aspect-ratio:1;border-radius:var(--radius);background:var(--surface);overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);box-shadow:0 1px 2px rgba(22,23,27,.04);transition:transform .2s,box-shadow .2s}
+.st-btn:hover .logo{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(22,23,27,.35)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo .ini{font:600 30px var(--serif);color:#fff}
+.logo .playing-ov{position:absolute;inset:0;background:rgba(165,28,36,.55);display:none;place-items:center}
+.st[aria-current="true"] .logo{outline:2px solid var(--accent);outline-offset:3px}
+.st[aria-current="true"] .playing-ov{display:grid}
+.st-name{display:block;margin-top:10px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-about{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-about.down{color:#A86A1A}
+.fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.st:hover .fav,.fav[aria-pressed="true"],.fav:focus-visible{opacity:1}
+.fav svg{width:15px;height:15px;stroke:var(--ink-2)}
+.fav[aria-pressed="true"] svg{fill:#C9952B;stroke:#C9952B}
+.empty{color:var(--ink-2);padding:30px 0}
+.ad-tile .logo{background:linear-gradient(160deg,#0F3D33,#0A2721);border-color:#0F3D33}
+.ad-tile .logo img{width:54%;height:54%;border-radius:18%}
+.ad-tile .tag{position:absolute;left:10px;top:9px;color:rgba(255,255,255,.7)}
+
+/* eq bars */
+.eq{display:flex;gap:3px;align-items:flex-end;height:20px}
+.eq span{width:3px;height:4px;background:#fff;border-radius:2px}
+body.playing .eq span{animation:eq .9s infinite ease-in-out}
+.eq span:nth-child(2){animation-delay:-.3s}.eq span:nth-child(3){animation-delay:-.6s}.eq span:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:20px}}
+
+/* ---------- OneLanguage section (keeps its own brand colours) ---------- */
+.ol{--ol-navy:#0A1628;--ol-navy-2:#112240;--ol-gold:#D4AF70;--ol-gold-l:#E8C988;--ol-beige:#F8F4EC;--ol-grey:#8899AA;
+  position:relative;margin-top:48px;border-radius:18px;overflow:hidden;color:var(--ol-beige);
+  background:radial-gradient(90% 120% at 100% 0%,#1E3A5F 0%,var(--ol-navy-2) 40%,var(--ol-navy) 100%);
+  display:grid;grid-template-columns:1.25fr .75fr;gap:28px;padding:32px}
+.ol .tag{position:absolute;top:14px;right:18px;color:rgba(212,175,112,.75)}
+.ol-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ol-brand img{width:46px;height:46px;border-radius:11px;border:1px solid #2A3F5E}
+.ol-brand b{display:block;font:700 20px "Playfair Display",Georgia,serif}
+.ol-brand span{font-size:12.5px;color:var(--ol-gold);font-style:italic}
+.ol h2{font:700 clamp(24px,3vw,36px)/1.12 "Playfair Display",Georgia,serif;margin:0 0 12px}
+.ol h2 em{font-style:normal;color:var(--ol-gold)}
+.ol p.lead{margin:0 0 18px;color:#C9D2DD;max-width:520px}
+.ol-levels{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.ol-levels span{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 18px "Playfair Display",Georgia,serif;color:var(--ol-navy);background:var(--ol-gold)}
+.ol-levels span:nth-child(2){background:var(--ol-gold-l)}
+.ol-levels span:nth-child(3){background:#F1DDB4}
+.ol-levels span:nth-child(4){background:var(--ol-beige)}
+.ol-cta{display:flex;gap:10px;flex-wrap:wrap}
+.ol-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;border:1.5px solid var(--ol-gold);color:var(--ol-gold)}
+.ol-btn.main{background:var(--ol-gold);color:var(--ol-navy)}
+.ol-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;align-self:center}
+.ol-facts li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid #23395A;border-radius:12px;padding:12px 14px}
+.ol-facts .ic{font-size:20px;line-height:1.2}
+.ol-facts b{display:block;font-size:14px}
+.ol-facts small{display:block;font-size:12.5px;color:var(--ol-grey);line-height:1.4}
+
+/* ---------- FitnessNoobies features ---------- */
+.feat{margin-top:48px}
+.feat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.feat-head h2{font:500 clamp(24px,2.6vw,32px)/1.15 var(--serif);margin:0;letter-spacing:-.01em}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat-card .shot{height:210px;overflow:hidden;background:#F0EEE9}
+.feat-card .shot img{width:100%}
+.feat-card .txt{padding:16px}
+.feat-card b{display:block;font-size:15px}
+.feat-card span{color:var(--ink-2);font-size:13.5px}
+.feat .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.feat .cta p{margin:0;color:var(--ink-2)}
+.feat .cta p b{color:var(--ink)}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px}
+footer a:hover{color:var(--ink)}
+
+/* ---------- player ---------- */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--player-h);background:#16171B;color:#F3F1EC;display:flex;align-items:center;gap:14px;padding:0 22px}
+.p-logo{width:50px;height:50px;border-radius:9px;background:#26282E;display:grid;place-items:center;overflow:hidden;flex:none}
+.p-logo img{width:100%;height:100%;object-fit:cover}
+.p-logo .ini{font:600 18px var(--serif);color:#fff}
+.p-now{min-width:0;flex:1}
+.p-now small{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A8D94}
+.p-now .eq span{background:#86E3AE}
+body.playing .p-now small{color:#E7896F}
+.p-now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:600}
+.ctrl{display:flex;align-items:center;gap:8px}
+.ctrl button{background:none;border:0;cursor:pointer;color:#B9BCC3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.ctrl button:hover{color:#fff;background:#26282E}
+.ctrl svg{width:19px;height:19px}
+.ctrl .play{width:46px;height:46px;background:#F3F1EC;color:#16171B}
+.ctrl .play:hover{background:#fff;color:#16171B}
+.vol{width:100px;accent-color:#86E3AE}
+.p-ad{display:flex;align-items:center;gap:10px;border:1px solid #2E3037;border-radius:12px;padding:7px 12px 7px 7px;max-width:290px}
+.p-ad:hover{border-color:#4A4D55}
+.p-ad img{width:34px;height:34px;border-radius:8px}
+.p-ad span{font-size:12.5px;line-height:1.3;color:#A9ACB3}
+.p-ad span b{color:#F3F1EC}
+.status{font-size:12px;color:#8A8D94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- responsive ---------- */
+.mobile-only{display:none}
+@media (max-width:1180px){ .p-ad{display:none} main{padding:24px 28px 36px} }
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  aside.rail{display:none}
+  .mobile-only{display:block}
+  main{padding:18px 16px 30px}
+  .top{flex-wrap:wrap;gap:12px}
+  .search{width:100%;margin-left:0}
+  .intro{padding:24px 0 20px}
+  .promo{grid-template-columns:1fr;padding:40px 20px 0}
+  #listCount{display:none}
+  .promo .phone{height:180px;width:170px}
+  .ol{grid-template-columns:1fr;padding:24px 18px}
+  .feat-grid{grid-template-columns:1fr}
+  .feat-card .shot{height:170px}
+  .vol{display:none}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px 10px}
+  .st-about{display:none}
+  .st-name{font-size:12.5px}
+  .nav{gap:18px}
+  .ctrl .prev,.ctrl .next{display:none}
+  .player{gap:10px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Reusable store badges -->
+<template id="badgesTpl">
+  <div class="badges">
+    <a class="badge store" href="#" aria-label="Télécharger FitnessNoobies dans l'App Store">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.23 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.28-1.27 3.13-2.52.99-1.45 1.39-2.85 1.42-2.92-.03-.01-2.72-1.04-2.71-4.14zM13.8 4.98c.71-.86 1.19-2.06 1.06-3.26-1.03.04-2.27.69-3.01 1.55-.66.76-1.24 1.98-1.08 3.16 1.14.09 2.31-.58 3.03-1.45z"/></svg>
+      <span><small>Télécharger dans</small><b>l'App Store</b></span>
+    </a>
+    <span class="badge soon" aria-label="Bientôt sur Google Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.9 2.2c1 .6 1 1.6 0 2.2l-3.9 2.2z"/><path fill="#FF3A44" d="m16.6 15.3-3.3-3.3-9.7 9.7c.4.2.9.2 1.4-.1l11.6-6.3z"/><path fill="#00F076" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.7 9.7 3.3-3.3z"/></svg>
+      <span><small>Bientôt sur</small><b>Google Play</b></span>
+    </span>
+  </div>
+</template>
+
+<div class="layout">
+  <!-- Left rail: advertising only -->
+  <aside class="rail" aria-label="Publicité">
+    <div class="rail-head"><span class="tag">Nos partenaires</span></div>
+
+    <div class="ad-fn">
+      <div class="shot"><img src="img/workout.jpg" alt="Séance guidée dans l'app FitnessNoobies"></div>
+      <div class="body">
+        <div class="ad-id"><img src="img/icon.png" alt=""><div><b>FitnessNoobies</b><small>Coach sport · iPhone</small></div></div>
+        <p>Des séances guidées pas à pas, le suivi des repas et du poids. Pensé pour les débutants.</p>
+        <div data-badges></div>
+      </div>
+    </div>
+
+    <a class="ad-ol ol-link" href="https://onelanguage.vercel.app/#booking">
+      <div class="ad-id"><img src="img/onelanguage.png" alt=""><div><b>OneLanguage</b><small>Zusammenkönner</small></div></div>
+      <h3>L'allemand,<br><em>100% en ligne.</em></h3>
+      <p>Avec un tuteur diplômé d'Allemagne. Cours du soir et du week-end.</p>
+      <div class="lv"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+      <span class="go">Réserver ma place →</span>
+    </a>
+
+    <p class="rail-note">Radio Maroc Live est gratuit grâce à nos partenaires.</p>
+  </aside>
+
+  <main>
+    <header class="top">
+      <a class="brand" href="#"><b>Radio Maroc Live</b><span class="live"><i></i>En direct</span></a>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio"></label>
+    </header>
+
+    <section class="intro">
+      <h1>La radio marocaine,<br><em>en direct.</em></h1>
+      <p class="sub">25 stations du Maroc, gratuites et sans inscription. Choisissez une radio et appuyez sur play.</p>
+    </section>
+
+    <!-- FitnessNoobies banner -->
+    <section class="promo" aria-label="Publicité FitnessNoobies">
+      <span class="tag">Publicité</span>
+      <div class="copy">
+        <h2>Vous écoutez la radio ?<br><em>Faites votre séance en même temps.</em></h2>
+        <p>FitnessNoobies vous guide pas à pas : quoi faire, combien de répétitions, quand vous reposer.</p>
+        <ul><li>Séances guidées</li><li>Repas &amp; macros</li><li>Suivi du poids</li></ul>
+        <div class="on-dark"><div data-badges></div></div>
+      </div>
+      <div class="phone"><img src="img/home.jpg" alt="Écran d'accueil de l'app FitnessNoobies"></div>
+    </section>
+
+    <div class="list-head">
+      <nav class="nav" id="nav" aria-label="Catégories"></nav>
+      <span id="listCount"></span>
+    </div>
+    <h2 id="listTitle">Toutes les radios</h2>
+    <ul class="grid" id="grid" aria-live="polite"></ul>
+    <p class="empty" id="empty" hidden>Aucune radio trouvée.</p>
+
+    <!-- Partner ad: OneLanguage (German courses) -->
+    <section class="ol" aria-label="Publicité OneLanguage">
+      <span class="tag">Publicité</span>
+      <div>
+        <div class="ol-brand"><img src="img/onelanguage.png" alt="Logo OneLanguage"><div><b>OneLanguage</b><span>Zusammenkönner — Experts Ensemble</span></div></div>
+        <h2>Apprenez l'allemand<br><em>depuis le Maroc.</em></h2>
+        <p class="lead">Cours d'allemand 100% en ligne avec un tuteur diplômé d'Allemagne qui y vit depuis des années. Pour vos études (Studium), une formation (Ausbildung) ou simplement pour apprendre une nouvelle langue.</p>
+        <div class="ol-levels" aria-label="Niveaux"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+        <div class="ol-cta">
+          <a class="ol-btn main ol-link" href="https://onelanguage.vercel.app/#booking">Réserver ma place →</a>
+          <a class="ol-btn ol-link" href="https://onelanguage.vercel.app/">En savoir plus</a>
+        </div>
+      </div>
+      <ul class="ol-facts">
+        <li><span class="ic">🌐</span><div><b>100% en ligne</b><small>Aucune présence requise. Internet + smartphone ou laptop.</small></div></li>
+        <li><span class="ic">🗓️</span><div><b>A1 / A2 · Lun–Jeu · 20h–22h</b><small>Cours du soir en petits groupes.</small></div></li>
+        <li><span class="ic">📚</span><div><b>B1 / B2 · Sam &amp; Dim · 12h–16h30</b><small>Cours du week-end.</small></div></li>
+        <li><span class="ic">🎓</span><div><b>Préparation Goethe &amp; ÖSD</b><small>Préparation intensive aux examens officiels.</small></div></li>
+      </ul>
+    </section>
+
+    <!-- FitnessNoobies features -->
+    <section class="feat" aria-label="Découvrir FitnessNoobies">
+      <div class="feat-head"><h2>Votre musique, votre séance.</h2><span class="tag">Publicité</span></div>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="shot"><img src="img/workout.jpg" alt="Séance guidée" loading="lazy"></div><div class="txt"><b>Séances guidées</b><span>Séries, répétitions et minuteur de repos.</span></div></div>
+        <div class="feat-card"><div class="shot"><img src="img/meals.jpg" alt="Suivi des repas" loading="lazy"></div><div class="txt"><b>Repas &amp; macros</b><span>Calories et protéines en quelques secondes.</span></div></div>
+        <div class="feat-card"><div class="shot"><img src="img/weight.jpg" alt="Courbe de poids" loading="lazy"></div><div class="txt"><b>Suivi du poids</b><span>Voyez la tendance, pas le bruit du jour.</span></div></div>
+      </div>
+      <div class="cta"><p><b>FitnessNoobies</b> · gratuit sur iPhone, Android bientôt.</p><div data-badges></div></div>
+    </section>
+
+    <footer>
+      <span>© <span id="yr"></span> Radio Maroc Live · offert par FitnessNoobies &amp; OneLanguage. Les flux et logos appartiennent à leurs radios.</span>
+      <nav>
+        <a href="https://claude.ai/artifact/7qQhTGBZwP8G1PY57QCUWc">Confidentialité</a>
+        <a href="https://claude.ai/artifact/T1BarDcZgRP69ZyGvUstG7">Conditions</a>
+        <a href="https://claude.ai/artifact/DSMYX9y2WDFkAoW8aV1mcM">Support</a>
+      </nav>
+    </footer>
+  </main>
+</div>
+
+<!-- Player -->
+<div class="player" role="region" aria-label="Lecteur radio">
+  <div class="p-logo" id="pLogo"><span class="ini">♪</span></div>
+  <div class="p-now">
+    <small><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span id="pState">Prêt</span></small>
+    <b id="pTitle">Choisissez une radio</b>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="ctrl">
+    <button class="prev" id="prev" type="button" aria-label="Radio précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="play" id="play" type="button" aria-label="Lecture"><svg id="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+    <button class="next" id="next" type="button" aria-label="Radio suivante"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+  <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+  <a class="p-ad store" href="#"><img src="img/icon.png" alt=""><span><b>FitnessNoobies</b><br>Entraînez-vous en musique →</span></a>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ===== Settings you can edit ===== */
+const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=radio-site&mt=8";
+
+// OneLanguage links get this tag so visits from the radio site can be recognised.
+const ONELANGUAGE_REF = "utm_source=radio-maroc-live&utm_medium=referral";
+
+// Categories shown as tabs above the stations.
+const BANDS = [
+  { id:"all",     label:"Toutes les radios" },
+  { id:"hits",    label:"Hits" },
+  { id:"urban",   label:"Rap & Urbain" },
+  { id:"chaabi",  label:"Chaabi & Tarab" },
+  { id:"amazigh", label:"Amazigh" },
+  { id:"talk",    label:"Infos & Sport" },
+  { id:"fav",     label:"★ Mes favoris" },
+];
+
+// Moroccan stations (list from radio-maroc.org). Streams are the broadcasters' own,
+// found in the free Radio Browser directory. "uuid" lets the page fetch each station's
+// latest stream link and health check from Radio Browser on every visit.
+// Logos are stored in img/logos/ (150×150 px).
+const STATIONS = [
+  { name:"Hit Radio", logo:"img/logos/hit-radio.png", band:"hits", about:"Hits pop & urbains", url:"https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3", uuid:"5a23e61f-3313-469d-9346-b07b63ca5b2b" },
+  { name:"Medi1 Hits", logo:"img/logos/medi1-hits.png", band:"hits", about:"Hits internationaux & arabes", url:"https://cdn.live.easybroadcast.io/medi1radio/Hits", uuid:"7401ca62-221f-42eb-9115-5aed9e71dddd" },
+  { name:"U Radio", logo:"img/logos/u-radio.png", band:"hits", about:"Pop des années 80 à nos jours", url:"https://uradio-aac.ice.infomaniak.ch/uradio.aac", uuid:"0bb1d938-2f1e-4ff5-8c43-2fa25ae65f68" },
+  { name:"Radio Star Maroc", logo:"img/logos/radio-star-maroc.png", band:"hits", about:"Pop & hits marocains", url:"https://a2.asurahosting.com:6100/radio.mp3", uuid:"3537590f-8d22-40b9-82d8-cd7dd1a5de44" },
+  { name:"MFM Radio", logo:"img/logos/mfm-radio.png", band:"hits", about:"Hits & musique marocaine", url:"https://a5.asurahosting.com:7980/radio.mp3", uuid:"948f53ca-9253-4383-8339-83aea217ec17" },
+  { name:"Ness Radio", logo:"img/logos/ness-radio.png", band:"hits", about:"Musique éclectique", url:"https://radio.nessradio.net:8212/nessradio-hd", uuid:"4e98fd49-4a3b-4b9a-b9ad-ec28914a3951" },
+  { name:"R212", logo:"img/logos/r212.png", band:"hits", about:"Web radio marocaine", url:"https://listen.radioking.com/radio/330070/stream/390475", uuid:"0867f945-ce8d-423f-b4b4-52030b28ad6e" },
+  { name:"Aswat", logo:"img/logos/aswat.png", band:"hits", about:"Pop arabe & classiques", url:"https://broadcast.ice.infomaniak.ch/aswat-high.mp3", uuid:"125ec344-a2a1-4e36-8f66-77401f457d20" },
+  { name:"Skyrock Casablanca", logo:"img/logos/skyrock-casablanca.jpg", band:"urban", about:"Rap & hip-hop, Casablanca", url:"https://icecast.skyrock.net/s/casa_aac_64k", uuid:"66c753bc-f48c-4ad9-bdea-b272c7125fa8" },
+  { name:"Rap Lbeldi Maroc", logo:"img/logos/rap-lbeldi-maroc.jpg", band:"urban", about:"Rap marocain FR & AR", url:"https://stream.zeno.fm/ivdufrl7q0quv", uuid:"6a11c952-ea0c-4887-99a3-96b0139ee3fc" },
+  { name:"DJ Tekness Mixes", logo:"img/logos/dj-tekness-mixes.jpg", band:"urban", about:"House & techno marocaine", url:"https://stream.zeno.fm/xcmv558wquhvv", uuid:"a1506bae-2b7d-439b-97d2-b733efbce499" },
+  { name:"Tarab Radio", logo:"img/logos/tarab-radio.png", band:"chaabi", about:"Tarab & oldies", url:"https://stream.zeno.fm/fy8achbq97zuv", uuid:"26c23dc4-1b31-473c-a9c4-746d9c7ae77b" },
+  { name:"Medi1 Tarab", logo:"img/logos/medi1-tarab.png", band:"chaabi", about:"Tarab oriental", url:"https://cdn.live.easybroadcast.io/medi1radio/Tarab", uuid:"2067f466-399f-440b-9b32-70d8832eb46b" },
+  { name:"Yabiladi Chaabi", logo:"img/logos/yabiladi-chaabi.png", band:"chaabi", about:"Chaabi non-stop", url:"https://radio.yabiladi.com:8102/;stream.mp3", uuid:"9d874da9-550c-4176-a595-8ee83e0c72bc" },
+  { name:"Zine Bladi", logo:"img/logos/zine-bladi.png", band:"chaabi", about:"Classiques marocains", url:"https://asmaki.ma:8000/radio.mp3", uuid:"e68ac2a4-9abc-4eea-a390-b0426864e503" },
+  { name:"Chada FM", logo:"img/logos/chada-fm.png", band:"chaabi", about:"Musique marocaine & arabe", url:"https://stream.bodkas.com/playlist?id=chadafmradio", uuid:"f622d310-df86-4ffb-850e-4941e364c22b" },
+  { name:"Adwaa FM", logo:"img/logos/adwaa-fm.png", band:"chaabi", about:"Musique marocaine", url:"https://stream.zeno.fm/5bxh2nh0x1zuv", uuid:"13d978d5-c986-476d-9434-12d29c98a592" },
+  { name:"Radio Azawan", logo:"img/logos/radio-azawan.png", band:"amazigh", about:"Musique amazighe", url:"https://az-maroc.ice.infomaniak.ch/az-maroc-128.mp3", uuid:"49545fc3-653c-4e36-b250-359024629b45" },
+  { name:"Radio Atbir", logo:"img/logos/radio-atbir.png", band:"amazigh", about:"Chansons amazighes du Souss", url:"https://stream-156.zeno.fm/bqdbb6hd0neuv?zs=VGAZo-zKSX-08bLa8RiUVg", uuid:"b02d5054-6f8e-474e-84e3-960ae08dae8e" },
+  { name:"Radio Mars", logo:"img/logos/radio-mars.png", band:"talk", about:"Radio 100% sport", url:"https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", uuid:"f437a938-2f30-4109-8f52-cbb599e11b03" },
+  { name:"Med Radio", logo:"img/logos/med-radio.png", band:"talk", about:"Infos & débats", url:"https://medradio.ice.infomaniak.ch/medradio-128.mp3", uuid:"a5acbf43-ebe5-41b9-aba0-a21388484e39" },
+  { name:"Atlantic Radio", logo:"img/logos/atlantic-radio.png", band:"talk", about:"Infos, économie & musique", url:"https://atlantic-sonic.nindohost.net:9300/stream", uuid:"59e32ce5-1f43-4062-b244-efea57ba40cf" },
+  { name:"Medina FM", logo:"img/logos/medina-fm.png", band:"talk", about:"Débats & musique marocaine", url:"https://medinafm.ice.infomaniak.ch/medinafm-64.mp3", uuid:"0502df2d-a93e-4d8a-8547-ae9d341a1128" },
+  { name:"CAP Radio", logo:"img/logos/cap-radio.png", band:"talk", about:"Infos & musique", url:"https://listen.radioking.com/radio/710810/stream/776366", uuid:"ee24e505-e4e1-4a52-b036-544358008808" },
+  { name:"Radio Manarat", logo:"img/logos/radio-manarat.png", band:"talk", about:"Culture & éducation", url:"https://listen.radioking.com/radio/252934/stream/297385", uuid:"2c260d07-110c-473c-8a7f-df4b937b31a8" }
+];
+const MIRRORS = ["https://de1.api.radio-browser.info","https://fi1.api.radio-browser.info","https://de2.api.radio-browser.info"];
+// Logo tile colours used when a station has no logo.
+const TILE_COLORS = ["#C1272D","#006233","#1F6FEB","#8B5CF6","#D97706","#0EA5A4","#DB2777"];
+/* ================================= */
+
+const $ = s => document.querySelector(s);
+const audio = $("#audio"), grid = $("#grid"), statusEl = $("#status");
+
+// Store badges everywhere + all links to the App Store
+document.querySelectorAll("[data-badges]").forEach(el => el.replaceWith($("#badgesTpl").content.cloneNode(true)));
+document.querySelectorAll(".store").forEach(a => { a.href = APP_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
+$("#yr").textContent = new Date().getFullYear();
+document.querySelectorAll(".ol-link").forEach(a => {
+  const [base, hash] = a.getAttribute("href").split("#");
+  a.href = `${base}?${ONELANGUAGE_REF}${hash ? "#" + hash : ""}`; a.target = "_blank"; a.rel = "noopener";
+});
+
+function safeGet(k){ try { return localStorage.getItem(k); } catch { return null; } }
+function safeSet(k,v){ try { localStorage.setItem(k,v); } catch {} }
+
+let favs = new Set(JSON.parse(safeGet("rml-favs") || "[]"));
+let band = BANDS.find(b => b.id === safeGet("rml-band")) || BANDS[0];
+let query = "";
+let visible = [];       // stations currently shown (play order)
+let current = null;     // station object playing
+
+function initials(name){ return name.replace(/radio/ig,"").trim().split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase() || "R"; }
+function color(s){ return TILE_COLORS[STATIONS.indexOf(s) % TILE_COLORS.length]; }
+
+function logoInto(el, s){
+  el.innerHTML = "";
+  const fallback = () => { el.innerHTML = `<span class="ini">${initials(s.name)}</span>`; el.style.background = color(s); };
+  if (!s.logo) return fallback();
+  el.style.background = "#fff";
+  const img = new Image(); img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+  img.onerror = fallback; img.src = s.logo;
+  el.appendChild(img);
+}
+
+// ---------- directory refresh (links, logos, health) ----------
+async function refreshFromDirectory(){
+  const ids = STATIONS.map(s => s.uuid).join(",");
+  for (const m of MIRRORS){
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+      const r = await fetch(`${m}/json/stations/byuuid?uuids=${ids}`, { signal: ctrl.signal }); clearTimeout(t);
+      if (!r.ok) continue;
+      const info = Object.fromEntries((await r.json()).map(x => [x.stationuuid, x]));
+      for (const s of STATIONS){
+        const x = info[s.uuid]; if (!x) continue;
+        const fresh = x.url_resolved || x.url;
+        if (fresh && fresh.startsWith("https://")) s.url = fresh;
+        s.down = x.lastcheckok === 0;
+        s.mirror = m;
+      }
+      return true;
+    } catch (e) { /* try next mirror */ }
+  }
+  return false;
+}
+
+// ---------- rendering ----------
+function renderNav(){
+  const nav = $("#nav"); nav.innerHTML = "";
+  BANDS.forEach(b => {
+    const n = b.id === "all" ? STATIONS.length : b.id === "fav" ? favs.size : STATIONS.filter(s => s.band === b.id).length;
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.setAttribute("aria-pressed", b === band);
+    btn.innerHTML = `<span></span><span class="count">${n}</span>`;
+    btn.firstChild.textContent = b.label;
+    btn.onclick = () => { band = b; safeSet("rml-band", b.id); renderNav(); renderGrid(); };
+    nav.appendChild(btn);
+  });
+}
+
+function renderGrid(){
+  const q = query.toLowerCase();
+  visible = STATIONS.filter(s =>
+    (band.id === "all" || (band.id === "fav" ? favs.has(s.uuid) : s.band === band.id)) &&
+    (!q || (s.name + " " + s.about).toLowerCase().includes(q))
+  ).sort((a, c) => (a.down ? 1 : 0) - (c.down ? 1 : 0));
+
+  $("#listTitle").textContent = q ? `Résultats pour « ${query} »` : band.label.replace("★ ","");
+  $("#listCount").textContent = `${visible.length} radio${visible.length > 1 ? "s" : ""}`;
+  $("#empty").hidden = visible.length > 0;
+  $("#empty").textContent = band.id === "fav" && !q ? "Pas encore de favoris. Touchez l'étoile sur une radio pour l'ajouter." : "Aucune radio trouvée.";
+  grid.innerHTML = "";
+
+  visible.forEach((s, i) => {
+    // Ad 4: a native "station-like" ad tile after the 7th station
+    if (i === 7) grid.appendChild(adTile());
+    const li = document.createElement("li");
+    li.className = "st"; li.setAttribute("aria-current", s === current);
+    li.innerHTML = `
+      <button class="st-btn" type="button">
+        <span class="logo"></span>
+        <span class="st-name"></span>
+        <span class="st-about"></span>
+      </button>
+      <button class="fav" type="button" aria-pressed="${favs.has(s.uuid)}" aria-label="Ajouter ${s.name.replace(/"/g,"")} aux favoris">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
+      </button>`;
+    const logo = li.querySelector(".logo");
+    logoInto(logo, s);
+    logo.insertAdjacentHTML("beforeend", `<span class="playing-ov"><span class="eq"><span></span><span></span><span></span><span></span></span></span>`);
+    li.querySelector(".st-name").textContent = s.name;
+    const ab = li.querySelector(".st-about");
+    ab.textContent = s.down ? "Peut-être hors antenne" : s.about;
+    if (s.down) ab.classList.add("down");
+    li.querySelector(".st-btn").onclick = () => play(s);
+    li.querySelector(".fav").onclick = e => {
+      favs.has(s.uuid) ? favs.delete(s.uuid) : favs.add(s.uuid);
+      safeSet("rml-favs", JSON.stringify([...favs]));
+      e.currentTarget.setAttribute("aria-pressed", favs.has(s.uuid));
+      renderNav(); if (band.id === "fav") renderGrid();
+    };
+    grid.appendChild(li);
+  });
+}
+
+function adTile(){
+  const li = document.createElement("li");
+  li.className = "st ad-tile";
+  li.innerHTML = `<a class="st-btn store" href="${APP_STORE_URL}" target="_blank" rel="noopener">
+      <span class="logo"><span class="tag">Pub</span><img src="img/icon.png" alt=""></span>
+      <span class="st-name">FitnessNoobies</span>
+      <span class="st-about">Votre coach sport · iPhone</span></a>`;
+  return li;
+}
+
+// ---------- playback ----------
+function setPlaying(on){
+  document.body.classList.toggle("playing", on);
+  $("#icon").innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
+  $("#play").setAttribute("aria-label", on ? "Pause" : "Lecture");
+  $("#pState").textContent = on ? "En direct" : (current ? "En pause" : "Prêt");
+}
+
+function markCurrent(){
+  grid.querySelectorAll(".st:not(.ad-tile)").forEach((li, i) => li.setAttribute("aria-current", visible[i] === current));
+}
+
+let fails = 0;
+function play(s){
+  current = s;
+  markCurrent();
+  $("#pTitle").textContent = s.name;
+  logoInto($("#pLogo"), s);
+  statusEl.textContent = "Connexion…";
+  audio.src = s.url;
+  audio.play().catch(e => { if (e.name !== "AbortError") onError(); });
+  if (s.mirror) fetch(`${s.mirror}/json/url/${s.uuid}`).catch(()=>{}); // polite click count
+}
+function step(dir){
+  const list = visible.length ? visible : STATIONS;
+  const i = Math.max(0, list.indexOf(current));
+  play(list[(i + dir + list.length) % list.length]);
+}
+function onError(){
+  if (!current) return;
+  fails++;
+  const list = visible.length ? visible : STATIONS;
+  if (fails >= list.length){ fails = 0; statusEl.textContent = "Aucune radio ne répond. Vérifiez votre connexion."; setPlaying(false); return; }
+  statusEl.textContent = `${current.name} ne répond pas, radio suivante…`;
+  step(1);
+}
+
+audio.addEventListener("playing", () => { fails = 0; setPlaying(true); statusEl.textContent = current.about; });
+audio.addEventListener("pause", () => setPlaying(false));
+audio.addEventListener("error", onError);
+$("#play").onclick = () => current ? (audio.paused ? play(current) : audio.pause()) : play(visible[0] || STATIONS[0]);
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$("#q").oninput = e => { query = e.target.value.trim(); renderGrid(); };
+const vol = $("#vol");
+vol.value = safeGet("rml-vol") ?? 0.8; audio.volume = +vol.value;
+vol.oninput = () => { audio.volume = +vol.value; safeSet("rml-vol", vol.value); };
+
+renderNav(); renderGrid();
+refreshFromDirectory().then(ok => { if (ok) { renderGrid(); if (current) logoInto($("#pLogo"), current); } });
+</script>
+</body>
+</html>
