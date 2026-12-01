@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Maroc Live</title>
+<meta name="description" content="Live Moroccan radio, plus FitnessNoobies: the beginner-friendly fitness app for workouts, meals and weight tracking.">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F1EA; --panel:#FFFFFF; --ink:#141414; --ink-2:#55524B; --line:#DAD5C9;
+  --lime:#22C55E; --lime-ink:#0B3D1E; --hot:#FF5A1F; --dial:#141414; --dial-ink:#F4F1EA;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101110; --panel:#1A1C1A; --ink:#F2F0EA; --ink-2:#A9A69D; --line:#2C2F2C;
+    --lime:#34D399; --lime-ink:#062915; --hot:#FF7A45; --dial:#050605; --dial-ink:#F2F0EA;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101110; --panel:#1A1C1A; --ink:#F2F0EA; --ink-2:#A9A69D; --line:#2C2F2C;
+  --lime:#34D399; --lime-ink:#062915; --hot:#FF7A45; --dial:#050605; --dial-ink:#F2F0EA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding-bottom:96px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-size:15px;background:transparent;color:var(--ink)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* top bar */
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.onair{font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px}
+.onair i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+body.playing .onair i{background:var(--hot);box-shadow:0 0 0 4px color-mix(in srgb,var(--hot) 30%,transparent);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 56px}
+.hero h1{font-size:clamp(44px,7vw,92px)}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:19px;color:var(--ink-2);max-width:520px;margin:22px 0 28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.phone{justify-self:center;width:min(300px,80vw);border:10px solid var(--ink);border-radius:42px;overflow:hidden;transform:rotate(3deg);box-shadow:-18px 18px 0 var(--lime)}
+.badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--ink-2)}
+
+/* tuner */
+section.tuner{background:var(--dial);color:var(--dial-ink);border-radius:28px;padding:28px 22px 26px;margin-bottom:72px}
+.tuner-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tuner-head h2{font-size:clamp(28px,4vw,40px)}
+.tuner-head p{margin:6px 0 0;color:#A9A69D;max-width:520px}
+.bands{display:flex;gap:8px;flex-wrap:wrap}
+.band{background:transparent;color:var(--dial-ink);border:1.5px solid #3A3D3A;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.band[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.scale{position:relative;margin:26px 0 8px;height:64px;border-top:1.5px solid #3A3D3A;border-bottom:1.5px solid #3A3D3A;
+  background:repeating-linear-gradient(90deg,#3A3D3A 0 1px,transparent 1px 12px) bottom/100% 14px no-repeat,
+             repeating-linear-gradient(90deg,#6B6E6A 0 2px,transparent 2px 60px) bottom/100% 26px no-repeat}
+.scale .nums{position:absolute;inset:6px 0 auto;display:flex;justify-content:space-between;font-size:11px;color:#7C7F7A;padding:0 4px}
+.needle{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--hot);border-radius:2px;left:0;transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+.stations{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.st{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1B1D1B;color:var(--dial-ink);border:1.5px solid transparent;border-radius:14px;padding:12px;cursor:pointer;font:inherit}
+.st:hover{border-color:#3A3D3A}
+.st[aria-current="true"]{border-color:var(--lime)}
+.st .freq{font-size:12px;color:var(--lime);min-width:54px}
+.st .meta{min-width:0}
+.st .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .tags{font-size:12px;color:#8E918C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:13px;color:#A9A69D;margin-top:14px;min-height:20px}
+
+/* features */
+.sec-title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-title h2{font-size:clamp(32px,5vw,56px)}
+.sec-title p{color:var(--ink-2);max-width:420px;margin:0}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}
+.shot{flex:0 0 220px;scroll-snap-align:start;margin:0}
+.shot img{border-radius:22px;border:2px solid var(--ink)}
+.shot figcaption{margin-top:10px;font-size:14px}
+.shot b{display:block;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:64px 0}
+.step{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{font-size:13px;color:var(--hot)}
+.step h3{font-size:22px;margin:8px 0}
+.step p{margin:0;color:var(--ink-2)}
+.cta-band{background:var(--lime);color:var(--lime-ink);border-radius:28px;padding:40px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:56px}
+.cta-band h2{font-size:clamp(28px,4vw,44px)}
+.cta-band .btn{background:var(--lime-ink);border-color:var(--lime-ink);color:#fff}
+footer{border-top:1.5px solid var(--line);padding:24px 0;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+
+/* sticky player */
+.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:760px;margin:0 auto;background:var(--panel);border:2px solid var(--ink);border-radius:999px;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.play{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.now{flex:1;min-width:0}
+.now .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.now .title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{display:flex;gap:3px;align-items:flex-end;height:22px}
+.eq span{width:4px;height:4px;background:var(--lime);border-radius:2px}
+body.playing .eq span{animation:eq .9s infinite ease-in-out}
+.eq span:nth-child(2){animation-delay:-.3s}.eq span:nth-child(3){animation-delay:-.6s}.eq span:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:22px}}
+.vol{width:96px;accent-color:var(--lime)}
+.get{padding:10px 16px;font-size:13px}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:12px}
+  .phone{order:-1;width:min(230px,62vw);margin:10px 0 18px}
+  .steps{grid-template-columns:1fr}
+  .vol{display:none}
+}
+@media (max-width:480px){ .get{display:none} .player{border-radius:22px} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">Radio Maroc Live</a>
+    <span class="onair mono"><i></i><span id="onairText">Off air</span></span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Press play.<br>Then <em>press start.</em></h1>
+      <p class="lead">25 live Moroccan stations while you train, plus FitnessNoobies, the app that turns "I don't know where to start" into a plan you actually follow.</p>
+      <div class="ctas">
+        <button class="btn primary" id="heroPlay" type="button">▶ Start the radio</button>
+        <a class="btn store" href="#">Get the app on iPhone</a>
+      </div>
+      <div class="badges mono"><span>✓ Beginner-first workouts</span><span>✓ Meal & macro logging</span><span>✓ Weight trend tracking</span></div>
+    </div>
+    <img class="phone" src="img/home.jpg" alt="FitnessNoobies home screen showing today's workout, meals and weight">
+  </section>
+
+  <section class="tuner" aria-labelledby="tunerTitle">
+    <div class="tuner-head">
+      <div>
+        <h2 id="tunerTitle">Radio Maroc</h2>
+        <p>Hits, rap, chaabi, Amazigh, sport. Pick a band and spin the dial. Live, free, no sign-up.</p>
+      </div>
+      <div class="bands" role="group" aria-label="Music style" id="bands"></div>
+    </div>
+    <div class="scale mono" aria-hidden="true"><div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="needle" id="needle"></div></div>
+    <ul class="stations" id="stations" aria-live="polite"></ul>
+    <div class="status mono" id="status"></div>
+  </section>
+
+  <div class="sec-title">
+    <h2>What's inside<br>the app</h2>
+    <p>Built for first-timers: clear steps, no jargon, and progress you can see from week one.</p>
+  </div>
+  <div class="reel">
+    <figure class="shot"><img src="img/onboarding.jpg" alt="Onboarding screen" loading="lazy"><figcaption><b>Set your goal</b>Lose, gain or get fit — the plan adapts.</figcaption></figure>
+    <figure class="shot"><img src="img/workout.jpg" alt="Active workout screen" loading="lazy"><figcaption><b>Guided workouts</b>Sets, reps and rest timers, step by step.</figcaption></figure>
+    <figure class="shot"><img src="img/exercises.jpg" alt="Exercise library" loading="lazy"><figcaption><b>Exercise library</b>Every move explained for beginners.</figcaption></figure>
+    <figure class="shot"><img src="img/meals.jpg" alt="Meal logging screen" loading="lazy"><figcaption><b>Meals & macros</b>Log food fast, see calories and protein.</figcaption></figure>
+    <figure class="shot"><img src="img/weight.jpg" alt="Weight history chart" loading="lazy"><figcaption><b>Weight trend</b>Watch the line move, not the daily noise.</figcaption></figure>
+  </div>
+
+  <div class="steps">
+    <div class="step"><span class="n mono">01 / TUNE IN</span><h3>Pick your station</h3><p>Hits for cardio, rap for lifting, chaabi for the cool-down. Pick what gets you moving.</p></div>
+    <div class="step"><span class="n mono">02 / OPEN THE APP</span><h3>Follow today's plan</h3><p>FitnessNoobies tells you exactly what to do, how many reps, and when to rest.</p></div>
+    <div class="step"><span class="n mono">03 / LOG IT</span><h3>See the progress</h3><p>Track workouts, meals and weight in one place and watch your streak grow.</p></div>
+  </div>
+
+  <div class="cta-band">
+    <h2>Your first workout<br>is one tap away.</h2>
+    <a class="btn store" href="#">Download FitnessNoobies</a>
+  </div>
+
+  <footer>
+    <span>© <span id="yr"></span> FitnessNoobies. Radio streams belong to their broadcasters. Station list based on radio-maroc.org; links via Radio Browser.</span>
+    <nav>
+      <a href="https://claude.ai/artifact/7qQhTGBZwP8G1PY57QCUWc">Privacy</a>
+      <a href="https://claude.ai/artifact/T1BarDcZgRP69ZyGvUstG7">Terms</a>
+      <a href="https://claude.ai/artifact/DSMYX9y2WDFkAoW8aV1mcM">Support</a>
+    </nav>
+  </footer>
+</div>
+
+<div class="player" role="region" aria-label="Radio player">
+  <button class="play" id="play" type="button" aria-label="Play"><svg id="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+  <div class="now"><div class="label mono" id="nowLabel">Ready</div><div class="title" id="nowTitle">Choose a station</div></div>
+  <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+  <a class="btn primary get store" href="#">Get the app</a>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ===== Settings you can edit ===== */
+const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=radio-site&mt=8";
+
+// Bands shown as buttons on the tuner.
+const BANDS = [
+  { id:"hits",    label:"Hits" },
+  { id:"urban",   label:"Rap & Urban" },
+  { id:"chaabi",  label:"Chaabi & Tarab" },
+  { id:"amazigh", label:"Amazigh" },
+  { id:"talk",    label:"Talk & Sport" },
+];
+
+// Moroccan stations (list from radio-maroc.org). Streams are the broadcasters' own,
+// found in the free Radio Browser directory. "uuid" lets the page fetch each
+// station's latest stream link and health check from Radio Browser on every visit.
+const STATIONS = [
+  { name:"Hit Radio", band:"hits", about:"Pop & urban hits", url:"https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3", uuid:"5a23e61f-3313-469d-9346-b07b63ca5b2b" },
+  { name:"Medi1 Hits", band:"hits", about:"International & Arabic hits", url:"https://cdn.live.easybroadcast.io/medi1radio/Hits", uuid:"7401ca62-221f-42eb-9115-5aed9e71dddd" },
+  { name:"U Radio", band:"hits", about:"80s to today's pop", url:"https://uradio-aac.ice.infomaniak.ch/uradio.aac", uuid:"0bb1d938-2f1e-4ff5-8c43-2fa25ae65f68" },
+  { name:"Radio Star Maroc", band:"hits", about:"Moroccan pop & hits", url:"https://a2.asurahosting.com:6100/radio.mp3", uuid:"3537590f-8d22-40b9-82d8-cd7dd1a5de44" },
+  { name:"MFM Radio", band:"hits", about:"Hits & Moroccan music", url:"https://a5.asurahosting.com:7980/radio.mp3", uuid:"948f53ca-9253-4383-8339-83aea217ec17" },
+  { name:"Ness Radio", band:"hits", about:"Eclectic music", url:"https://radio.nessradio.net:8212/nessradio-hd", uuid:"4e98fd49-4a3b-4b9a-b9ad-ec28914a3951" },
+  { name:"R212", band:"hits", about:"Moroccan web radio", url:"https://listen.radioking.com/radio/330070/stream/390475", uuid:"0867f945-ce8d-423f-b4b4-52030b28ad6e" },
+  { name:"Aswat", band:"hits", about:"Arabic pop & classic hits", url:"https://broadcast.ice.infomaniak.ch/aswat-high.mp3", uuid:"125ec344-a2a1-4e36-8f66-77401f457d20" },
+  { name:"Skyrock Casablanca", band:"urban", about:"Rap & hip-hop, Casablanca", url:"https://icecast.skyrock.net/s/casa_aac_64k", uuid:"66c753bc-f48c-4ad9-bdea-b272c7125fa8" },
+  { name:"Rap Lbeldi Maroc", band:"urban", about:"Moroccan rap, FR & AR", url:"https://stream.zeno.fm/ivdufrl7q0quv", uuid:"6a11c952-ea0c-4887-99a3-96b0139ee3fc" },
+  { name:"DJ Tekness Mixes", band:"urban", about:"Moroccan house & techno", url:"https://stream.zeno.fm/xcmv558wquhvv", uuid:"a1506bae-2b7d-439b-97d2-b733efbce499" },
+  { name:"Tarab Radio", band:"chaabi", about:"Tarab & oldies", url:"https://stream.zeno.fm/fy8achbq97zuv", uuid:"26c23dc4-1b31-473c-a9c4-746d9c7ae77b" },
+  { name:"Medi1 Tarab", band:"chaabi", about:"Oriental tarab", url:"https://cdn.live.easybroadcast.io/medi1radio/Tarab", uuid:"2067f466-399f-440b-9b32-70d8832eb46b" },
+  { name:"Yabiladi Chaabi", band:"chaabi", about:"Non-stop chaabi", url:"https://radio.yabiladi.com:8102/;stream.mp3", uuid:"9d874da9-550c-4176-a595-8ee83e0c72bc" },
+  { name:"Zine Bladi", band:"chaabi", about:"Moroccan classics", url:"https://asmaki.ma:8000/radio.mp3", uuid:"e68ac2a4-9abc-4eea-a390-b0426864e503" },
+  { name:"Chada FM", band:"chaabi", about:"Moroccan & Arabic music", url:"https://stream.bodkas.com/playlist?id=chadafmradio", uuid:"f622d310-df86-4ffb-850e-4941e364c22b" },
+  { name:"Adwaa FM", band:"chaabi", about:"Moroccan music", url:"https://stream.zeno.fm/5bxh2nh0x1zuv", uuid:"13d978d5-c986-476d-9434-12d29c98a592" },
+  { name:"Radio Azawan", band:"amazigh", about:"Amazigh music", url:"https://az-maroc.ice.infomaniak.ch/az-maroc-128.mp3", uuid:"49545fc3-653c-4e36-b250-359024629b45" },
+  { name:"Radio Atbir", band:"amazigh", about:"Amazigh songs from the Souss", url:"https://stream-156.zeno.fm/bqdbb6hd0neuv?zs=VGAZo-zKSX-08bLa8RiUVg", uuid:"b02d5054-6f8e-474e-84e3-960ae08dae8e" },
+  { name:"Radio Mars", band:"talk", about:"Sport radio", url:"https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", uuid:"f437a938-2f30-4109-8f52-cbb599e11b03" },
+  { name:"Med Radio", band:"talk", about:"News & talk", url:"https://medradio.ice.infomaniak.ch/medradio-128.mp3", uuid:"a5acbf43-ebe5-41b9-aba0-a21388484e39" },
+  { name:"Atlantic Radio", band:"talk", about:"News, business & music", url:"https://atlantic-sonic.nindohost.net:9300/stream", uuid:"59e32ce5-1f43-4062-b244-efea57ba40cf" },
+  { name:"Medina FM", band:"talk", about:"Talk & Moroccan music", url:"https://medinafm.ice.infomaniak.ch/medinafm-64.mp3", uuid:"0502df2d-a93e-4d8a-8547-ae9d341a1128" },
+  { name:"CAP Radio", band:"talk", about:"News & music", url:"https://listen.radioking.com/radio/710810/stream/776366", uuid:"ee24e505-e4e1-4a52-b036-544358008808" },
+  { name:"Radio Manarat", band:"talk", about:"Culture & education", url:"https://listen.radioking.com/radio/252934/stream/297385", uuid:"2c260d07-110c-473c-8a7f-df4b937b31a8" }
+];
+const MIRRORS = ["https://de1.api.radio-browser.info","https://fi1.api.radio-browser.info","https://de2.api.radio-browser.info"];
+/* ================================= */
+
+const $ = s => document.querySelector(s);
+const audio = $("#audio"), statusEl = $("#status"), list = $("#stations");
+document.querySelectorAll(".store").forEach(a => { a.href = APP_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
+$("#yr").textContent = new Date().getFullYear();
+
+let stations = [], current = -1, band = BANDS[0], checked = false;
+
+function safeGet(k){ try { return localStorage.getItem(k); } catch { return null; } }
+function safeSet(k,v){ try { localStorage.setItem(k,v); } catch {} }
+
+// Refresh links + health from Radio Browser (free, no key). If it is unreachable, the built-in links are used.
+async function refreshFromDirectory(){
+  const ids = STATIONS.map(s => s.uuid).join(",");
+  for (const m of MIRRORS){
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+      const r = await fetch(`${m}/json/stations/byuuid?uuids=${ids}`, { signal: ctrl.signal }); clearTimeout(t);
+      if (!r.ok) continue;
+      const info = Object.fromEntries((await r.json()).map(x => [x.stationuuid, x]));
+      for (const s of STATIONS){
+        const x = info[s.uuid]; if (!x) continue;
+        const fresh = x.url_resolved || x.url;
+        if (fresh && fresh.startsWith("https://")) s.url = fresh;
+        s.down = x.lastcheckok === 0;
+        s.mirror = m;
+      }
+      return true;
+    } catch (e) { /* try next mirror */ }
+  }
+  return false;
+}
+
+function renderBands(){
+  const wrap = $("#bands"); wrap.innerHTML = "";
+  BANDS.forEach(b => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "band"; btn.textContent = b.label;
+    btn.setAttribute("aria-pressed", b === band);
+    btn.onclick = () => selectBand(b);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectBand(b){
+  band = b; renderBands(); safeSet("fn-band", b.id);
+  // Working stations first; ones that failed the directory's last check go to the end.
+  stations = STATIONS.filter(s => s.band === b.id).sort((a, c) => (a.down ? 1 : 0) - (c.down ? 1 : 0));
+  current = -1; list.innerHTML = "";
+  stations.forEach((s, i) => {
+    const li = document.createElement("li");
+    const freq = (88 + (i + 0.5) * (20 / stations.length)).toFixed(1);
+    li.innerHTML = `<button class="st" type="button"><span class="freq mono">${freq}</span><span class="meta"><span class="name"></span><br><span class="tags"></span></span></button>`;
+    li.querySelector(".name").textContent = s.name;
+    li.querySelector(".tags").textContent = s.down ? s.about + " · may be off air" : s.about;
+    li.querySelector("button").onclick = () => tune(i, true);
+    list.appendChild(li);
+  });
+  statusEl.textContent = `${stations.length} stations on the ${b.label} band.`;
+  moveNeedle(0);
+}
+
+function moveNeedle(i){
+  const pct = stations.length ? ((i + 0.5) / stations.length) * 100 : 0;
+  $("#needle").style.left = `calc(${pct}% - 1.5px)`;
+}
+
+function setPlaying(on){
+  document.body.classList.toggle("playing", on);
+  $("#icon").innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
+  $("#play").setAttribute("aria-label", on ? "Pause" : "Play");
+  $("#onairText").textContent = on ? "On air" : "Off air";
+}
+
+function tune(i, play){
+  if (i < 0 || i >= stations.length) return;
+  current = i;
+  const s = stations[i];
+  list.querySelectorAll(".st").forEach((el, j) => el.setAttribute("aria-current", j === i));
+  moveNeedle(i);
+  $("#nowTitle").textContent = s.name;
+  $("#nowLabel").textContent = band.label;
+  audio.src = s.url;
+  if (play) start();
+  // Polite "click" count for the free directory (helps it rank stations).
+  if (s.mirror) fetch(`${s.mirror}/json/url/${s.uuid}`).catch(()=>{});
+}
+
+let failCount = 0;
+async function start(){
+  if (current < 0) tune(0, false);
+  statusEl.textContent = "Connecting…";
+  try { await audio.play(); } catch (e) { if (e.name !== "AbortError") onError(); }
+}
+function onError(){
+  if (current < 0) return;
+  failCount++;
+  if (failCount >= stations.length) { failCount = 0; statusEl.textContent = "No station on this band answered. Try another band."; setPlaying(false); return; }
+  statusEl.textContent = `“${stations[current].name}” is off air. Trying the next one…`;
+  tune((current + 1) % stations.length, true);
+}
+
+audio.addEventListener("playing", () => { failCount = 0; setPlaying(true); statusEl.textContent = `Now playing: ${stations[current].name}`; });
+audio.addEventListener("pause", () => setPlaying(false));
+audio.addEventListener("error", onError);
+
+$("#play").onclick = () => (audio.paused ? start() : audio.pause());
+$("#heroPlay").onclick = () => { start(); $("#tunerTitle").scrollIntoView({ block:"start" }); };
+const vol = $("#vol");
+vol.value = safeGet("fn-vol") ?? 0.8; audio.volume = +vol.value;
+vol.oninput = () => { audio.volume = +vol.value; safeSet("fn-vol", vol.value); };
+
+const startBand = BANDS.find(b => b.id === safeGet("fn-band")) || BANDS[0];
+selectBand(startBand);
+refreshFromDirectory().then(ok => { if (ok && current < 0) selectBand(band); });
+</script>
+</body>
+</html>
