@@ -8,135 +8,147 @@
 <link rel="icon" href="img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0F1115; --side:#15181E; --card:#1C2027; --card-2:#232833; --line:#2A303B;
-  --ink:#F1F3F6; --ink-2:#A3AAB6; --ink-3:#6E7684;
-  --green:#22C55E; --green-ink:#052E16; --red:#C1272D; --live:#FF4D4D;
-  --radius:14px; --side-w:268px; --player-h:76px;
+  --paper:#F5F1EA; --surface:#FFFFFF; --rail:#EAE3D7; --line:#E1D9CB; --line-2:#D3C9B8;
+  --ink:#16171B; --ink-2:#55585F; --ink-3:#8A8D94;
+  --accent:#0F4C45; --accent-2:#0B3934; --accent-soft:#E2ECE8; --live:#B4432C;
+  --fn:#22C55E;
+  --radius:12px; --rail-w:300px; --player-h:76px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(var(--player-h) + 20px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;padding-bottom:calc(var(--player-h) + 24px);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 
-/* ---------- layout ---------- */
-.layout{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh}
-aside.side{background:var(--side);border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
-main{padding:22px 28px 40px;min-width:0}
+/* ---------- layout: ad rail (left) + content ---------- */
+.layout{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:100vh}
+aside.rail{background:var(--rail);border-right:1px solid var(--line-2);padding:26px 22px calc(var(--player-h) + 24px);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.rail-head{display:flex;align-items:center;gap:10px;color:var(--ink-3)}
+.rail-head::after{content:"";flex:1;height:1px;background:var(--line-2)}
+main{padding:28px 40px 40px;min-width:0;max-width:1240px}
 
-/* ---------- brand + nav ---------- */
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--ink-3)}
-body.playing .brand .dot{background:var(--live);box-shadow:0 0 0 4px rgba(255,77,77,.22);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.4}}
-.navlabel{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px 10px}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;border-radius:10px;padding:9px 10px;text-align:left;cursor:pointer;color:var(--ink-2);font-weight:600}
-.nav button:hover{background:var(--card);color:var(--ink)}
-.nav button[aria-pressed="true"]{background:var(--card-2);color:var(--ink)}
-.nav .count{font-size:12px;color:var(--ink-3);font-weight:500}
+/* ---------- ad cards in the rail ---------- */
+.ad-fn{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(22,23,27,.04),0 8px 24px -12px rgba(22,23,27,.18)}
+.ad-fn .shot{height:210px;overflow:hidden;background:linear-gradient(160deg,#0F3D33,#0A2721);display:flex;justify-content:center;padding-top:18px}
+.ad-fn .shot img{width:150px;border-radius:20px 20px 0 0;border:5px solid #0A0B0D;border-bottom:0;object-fit:cover;object-position:top;height:192px}
+.ad-fn .body{padding:16px 16px 18px}
+.ad-id{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ad-id img{width:36px;height:36px;border-radius:9px}
+.ad-id b{display:block;font-size:15px;line-height:1.2}
+.ad-id small{display:block;font-size:12px;color:var(--ink-3)}
+.ad-fn p{margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+.ad-ol{background:#0A1628;color:#F8F4EC;border-radius:16px;padding:18px;border:1px solid #1E3A5F}
+.ad-ol .ad-id small{color:#D4AF70;font-style:italic}
+.ad-ol .ad-id b{font:700 16px "Playfair Display",Georgia,serif}
+.ad-ol h3{font:700 20px/1.2 "Playfair Display",Georgia,serif;margin:6px 0 8px}
+.ad-ol h3 em{font-style:normal;color:#D4AF70}
+.ad-ol p{margin:0 0 14px;font-size:13px;color:#B8C3D0}
+.ad-ol .lv{display:flex;gap:6px;margin-bottom:14px}
+.ad-ol .lv span{flex:1;text-align:center;font:700 13px "Playfair Display",Georgia,serif;color:#0A1628;background:#D4AF70;border-radius:7px;padding:6px 0}
+.ad-ol .lv span:nth-child(n+3){background:#E8C988}
+.ad-ol .go{display:block;text-align:center;background:#D4AF70;color:#0A1628;font-weight:700;font-size:14px;border-radius:999px;padding:10px}
+.rail-note{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:auto}
 
-/* ---------- download box (ad) ---------- */
-.dl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
-.dl-head{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px;color:var(--ink)}
-.dl-head img{width:34px;height:34px;border-radius:8px}
-.dl p{margin:8px 0 12px;color:var(--ink-2);font-size:13px}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #8A8F98;border-radius:9px;padding:6px 12px 6px 10px;color:#fff;line-height:1.05;text-align:left;min-width:142px}
-.badge svg{width:22px;height:22px;flex:none}
-.badge small{display:block;font-size:9.5px;font-weight:500;letter-spacing:.01em}
-.badge b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
-.badge.soon{opacity:.45;cursor:default}
-.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+/* store badges */
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #000;border-radius:9px;padding:6px 12px 6px 10px;color:#fff;line-height:1.05;text-align:left;min-width:132px}
+.badge svg{width:20px;height:20px;flex:none}
+.badge small{display:block;font-size:9px;font-weight:500}
+.badge b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.badge.soon{background:transparent;color:var(--ink-3);border-color:var(--line-2);cursor:default}
+.badge.soon svg{opacity:.5}
+.on-dark .badge{border-color:#3A3F47}
+.on-dark .badge.soon{color:#9AA3AE;border-color:rgba(255,255,255,.18)}
 
-/* ---------- top bar ---------- */
-.top{display:flex;gap:12px;align-items:center;margin-bottom:22px}
-.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px}
-.search svg{width:18px;height:18px;color:var(--ink-3);flex:none}
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font:600 24px/1 var(--serif);letter-spacing:-.01em}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:4px 10px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+body.playing .live{color:var(--live);border-color:rgba(180,67,44,.35)}
+body.playing .live i{background:var(--live);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:42px;width:min(340px,100%)}
+.search svg{width:17px;height:17px;color:var(--ink-3);flex:none}
 .search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit}
 .search input::placeholder{color:var(--ink-3)}
-.menu-btn{display:none}
 
-h1{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;line-height:1.15}
-.sub{color:var(--ink-2);margin:0 0 20px}
+.intro{padding:34px 0 26px}
+h1{font:500 clamp(32px,4.4vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{color:var(--ink-2);margin:0;max-width:560px;font-size:16px}
 
-/* ---------- hero ad banner ---------- */
-.promo{position:relative;display:grid;grid-template-columns:1.3fr .7fr;gap:10px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,#16432B 0%,#122019 45%,#151A20 100%);border:1px solid #24553A;border-radius:20px;padding:26px 28px 0 28px;margin-bottom:28px;overflow:hidden}
-.promo .tag{position:absolute;top:12px;right:14px;border-color:#2F6A49;color:#7FD3A3}
-.promo h2{font-size:clamp(22px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
-.promo h2 span{color:var(--green)}
-.promo p{color:#C5D3CB;margin:0 0 16px;max-width:440px}
-.promo ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
-.promo li{font-size:13px;font-weight:600;background:rgba(34,197,94,.12);color:#9BE7B8;border-radius:999px;padding:5px 11px}
-.promo .copy{padding-bottom:26px}
-.promo .phone{align-self:end;justify-self:center;width:min(210px,100%);border:7px solid #0A0C0F;border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;height:250px}
-.promo .phone img{width:100%}
-.promo .badges{justify-content:flex-start}
+/* ---------- FitnessNoobies banner ---------- */
+.promo{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:10px;align-items:end;background:linear-gradient(120deg,#0F3D33 0%,#0B2D26 60%,#0A2420 100%);color:#F3F1EC;border-radius:18px;padding:30px 32px 0;margin-bottom:36px;overflow:hidden}
+.promo .tag{position:absolute;top:14px;right:18px;color:rgba(243,241,236,.55)}
+.promo .copy{padding-bottom:30px}
+.promo h2{font:500 clamp(24px,2.8vw,34px)/1.12 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.promo h2 em{font-style:italic;color:#86E3AE}
+.promo p{color:#C4D3CC;margin:0 0 18px;max-width:460px}
+.promo ul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#DDE7E2}
+.promo li::before{content:"—";color:#86E3AE;margin-right:6px}
+.promo .phone{justify-self:center;width:min(200px,100%);height:240px;border:7px solid #07090B;border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden}
+
+/* ---------- tabs ---------- */
+.list-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{background:none;border:0;padding:0 0 12px;cursor:pointer;color:var(--ink-2);font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:baseline}
+.nav button:hover{color:var(--ink)}
+.nav button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.nav .count{font-size:11.5px;color:var(--ink-3);font-weight:500}
+#listCount{font-size:12.5px;color:var(--ink-3);padding-bottom:12px;white-space:nowrap}
+#listTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- station grid ---------- */
-.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 14px}
-.section-head h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
-.section-head span{color:var(--ink-3);font-size:13px}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 16px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
 .st{position:relative}
 .st-btn{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.logo{position:relative;aspect-ratio:1;border-radius:var(--radius);background:#fff;overflow:hidden;display:grid;place-items:center;transition:transform .15s}
-.st-btn:hover .logo{transform:translateY(-3px)}
+.logo{position:relative;aspect-ratio:1;border-radius:var(--radius);background:var(--surface);overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);box-shadow:0 1px 2px rgba(22,23,27,.04);transition:transform .2s,box-shadow .2s}
+.st-btn:hover .logo{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(22,23,27,.35)}
 .logo img{width:100%;height:100%;object-fit:cover}
-.logo .ini{font-weight:800;font-size:30px;letter-spacing:-.02em;color:#fff}
-.logo .playing-ov{position:absolute;inset:0;background:rgba(10,12,16,.55);display:none;place-items:center}
-.st[aria-current="true"] .logo{outline:3px solid var(--green);outline-offset:2px}
+.logo .ini{font:600 30px var(--serif);color:#fff}
+.logo .playing-ov{position:absolute;inset:0;background:rgba(15,76,69,.55);display:none;place-items:center}
+.st[aria-current="true"] .logo{outline:2px solid var(--accent);outline-offset:3px}
 .st[aria-current="true"] .playing-ov{display:grid}
-.st-name{display:block;margin-top:9px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-name{display:block;margin-top:10px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-about{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st-about.down{color:#D9A441}
-.fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(15,17,21,.72);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.st-about.down{color:#A86A1A}
+.fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
 .st:hover .fav,.fav[aria-pressed="true"],.fav:focus-visible{opacity:1}
-.fav svg{width:16px;height:16px}
-.fav[aria-pressed="true"] svg{fill:#FFC53D;stroke:#FFC53D}
+.fav svg{width:15px;height:15px;stroke:var(--ink-2)}
+.fav[aria-pressed="true"] svg{fill:#C9952B;stroke:#C9952B}
 .empty{color:var(--ink-2);padding:30px 0}
+.ad-tile .logo{background:linear-gradient(160deg,#0F3D33,#0A2721);border-color:#0F3D33}
+.ad-tile .logo img{width:54%;height:54%;border-radius:18%}
+.ad-tile .tag{position:absolute;left:10px;top:9px;color:rgba(255,255,255,.7)}
 
-/* native ad tile inside the grid */
-.ad-tile .logo{background:linear-gradient(160deg,#1E5C3A,#0F2A1C)}
-.ad-tile .logo img{width:56%;height:56%;border-radius:18%}
-.ad-tile .tag{position:absolute;left:8px;top:8px;border-color:#2F6A49;color:#9BE7B8;background:rgba(0,0,0,.25)}
-
-/* ---------- eq bars ---------- */
-.eq{display:flex;gap:3px;align-items:flex-end;height:22px}
-.eq span{width:4px;height:4px;background:var(--green);border-radius:2px}
+/* eq bars */
+.eq{display:flex;gap:3px;align-items:flex-end;height:20px}
+.eq span{width:3px;height:4px;background:#fff;border-radius:2px}
 body.playing .eq span{animation:eq .9s infinite ease-in-out}
 .eq span:nth-child(2){animation-delay:-.3s}.eq span:nth-child(3){animation-delay:-.6s}.eq span:nth-child(4){animation-delay:-.15s}
-@keyframes eq{0%,100%{height:4px}50%{height:22px}}
+@keyframes eq{0%,100%{height:4px}50%{height:20px}}
 
-/* ---------- features (ad) ---------- */
-.feat{margin-top:40px;background:var(--side);border:1px solid var(--line);border-radius:20px;padding:24px}
-.feat .section-head{margin-top:0}
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat-card{background:var(--card);border-radius:var(--radius);overflow:hidden}
-.feat-card .shot{height:200px;overflow:hidden;background:#fff}
-.feat-card .shot img{width:100%}
-.feat-card div.txt{padding:14px}
-.feat-card b{display:block;font-size:15px}
-.feat-card span{color:var(--ink-2);font-size:13.5px}
-.feat .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
-.feat .cta p{margin:0;color:var(--ink-2)}
-
-/* ---------- OneLanguage (partner ad) ---------- */
+/* ---------- OneLanguage section (keeps its own brand colours) ---------- */
 .ol{--ol-navy:#0A1628;--ol-navy-2:#112240;--ol-gold:#D4AF70;--ol-gold-l:#E8C988;--ol-beige:#F8F4EC;--ol-grey:#8899AA;
-  position:relative;margin-top:40px;border-radius:20px;overflow:hidden;color:var(--ol-beige);
-  background:radial-gradient(90% 120% at 100% 0%,#1E3A5F 0%,var(--ol-navy-2) 40%,var(--ol-navy) 100%);border:1px solid #2A3F5E;
-  display:grid;grid-template-columns:1.25fr .75fr;gap:28px;padding:30px 30px 28px}
-.ol .tag{position:absolute;top:12px;right:14px;border-color:#3A5070;color:var(--ol-gold)}
+  position:relative;margin-top:48px;border-radius:18px;overflow:hidden;color:var(--ol-beige);
+  background:radial-gradient(90% 120% at 100% 0%,#1E3A5F 0%,var(--ol-navy-2) 40%,var(--ol-navy) 100%);
+  display:grid;grid-template-columns:1.25fr .75fr;gap:28px;padding:32px}
+.ol .tag{position:absolute;top:14px;right:18px;color:rgba(212,175,112,.75)}
 .ol-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .ol-brand img{width:46px;height:46px;border-radius:11px;border:1px solid #2A3F5E}
-.ol-brand b{display:block;font:700 20px "Playfair Display",Georgia,serif;letter-spacing:.01em}
+.ol-brand b{display:block;font:700 20px "Playfair Display",Georgia,serif}
 .ol-brand span{font-size:12.5px;color:var(--ol-gold);font-style:italic}
-.ol h2{font:900 clamp(24px,3vw,36px)/1.12 "Playfair Display",Georgia,serif;margin:0 0 12px;letter-spacing:-.01em}
+.ol h2{font:700 clamp(24px,3vw,36px)/1.12 "Playfair Display",Georgia,serif;margin:0 0 12px}
 .ol h2 em{font-style:normal;color:var(--ol-gold)}
 .ol p.lead{margin:0 0 18px;color:#C9D2DD;max-width:520px}
 .ol-levels{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
@@ -147,72 +159,79 @@ body.playing .eq span{animation:eq .9s infinite ease-in-out}
 .ol-cta{display:flex;gap:10px;flex-wrap:wrap}
 .ol-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;border:1.5px solid var(--ol-gold);color:var(--ol-gold)}
 .ol-btn.main{background:var(--ol-gold);color:var(--ol-navy)}
-.ol-btn:hover{filter:brightness(1.08)}
 .ol-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;align-self:center}
 .ol-facts li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid #23395A;border-radius:12px;padding:12px 14px}
 .ol-facts .ic{font-size:20px;line-height:1.2}
-.ol-facts b{display:block;font-size:14px;color:var(--ol-beige)}
+.ol-facts b{display:block;font-size:14px}
 .ol-facts small{display:block;font-size:12.5px;color:var(--ol-grey);line-height:1.4}
-/* small sidebar card */
-.ol-mini{display:flex;gap:10px;align-items:center;background:#0A1628;border:1px solid #2A3F5E;border-radius:var(--radius);padding:12px}
-.ol-mini img{width:38px;height:38px;border-radius:9px;flex:none}
-.ol-mini b{display:block;font:700 14px "Playfair Display",Georgia,serif;color:#F8F4EC}
-.ol-mini span{display:block;font-size:12px;color:#D4AF70;line-height:1.35}
-@media (max-width:900px){
-  .ol{grid-template-columns:1fr;padding:24px 18px}
-  aside.side .ol-mini{display:none}
-}
 
-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer nav{display:flex;gap:14px}
+/* ---------- FitnessNoobies features ---------- */
+.feat{margin-top:48px}
+.feat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.feat-head h2{font:500 clamp(24px,2.6vw,32px)/1.15 var(--serif);margin:0;letter-spacing:-.01em}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat-card .shot{height:210px;overflow:hidden;background:#F0EEE9}
+.feat-card .shot img{width:100%}
+.feat-card .txt{padding:16px}
+.feat-card b{display:block;font-size:15px}
+.feat-card span{color:var(--ink-2);font-size:13.5px}
+.feat .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.feat .cta p{margin:0;color:var(--ink-2)}
+.feat .cta p b{color:var(--ink)}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px}
 footer a:hover{color:var(--ink)}
 
 /* ---------- player ---------- */
-.player{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--player-h);background:#0B0D11;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px}
-.p-logo{width:50px;height:50px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--player-h);background:#16171B;color:#F3F1EC;display:flex;align-items:center;gap:14px;padding:0 22px}
+.p-logo{width:50px;height:50px;border-radius:9px;background:#26282E;display:grid;place-items:center;overflow:hidden;flex:none}
 .p-logo img{width:100%;height:100%;object-fit:cover}
-.p-logo .ini{font-weight:800;color:#fff;font-size:18px}
+.p-logo .ini{font:600 18px var(--serif);color:#fff}
 .p-now{min-width:0;flex:1}
-.p-now small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-body.playing .p-now small{color:var(--live)}
-.p-now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.p-now small{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A8D94}
+.p-now .eq span{background:#86E3AE}
+body.playing .p-now small{color:#E7896F}
+.p-now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:600}
 .ctrl{display:flex;align-items:center;gap:8px}
-.ctrl button{background:none;border:0;cursor:pointer;color:var(--ink-2);width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
-.ctrl button:hover{color:var(--ink);background:var(--card)}
-.ctrl svg{width:20px;height:20px}
-.ctrl .play{width:46px;height:46px;background:var(--ink);color:#0B0D11}
-.ctrl .play:hover{background:#fff;color:#0B0D11}
-.vol{width:100px;accent-color:var(--green)}
-.p-ad{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px 7px 7px;max-width:300px}
-.p-ad img{width:36px;height:36px;border-radius:8px}
-.p-ad span{font-size:12.5px;line-height:1.3;color:var(--ink-2)}
-.p-ad span b{color:var(--ink)}
-.status{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl button{background:none;border:0;cursor:pointer;color:#B9BCC3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.ctrl button:hover{color:#fff;background:#26282E}
+.ctrl svg{width:19px;height:19px}
+.ctrl .play{width:46px;height:46px;background:#F3F1EC;color:#16171B}
+.ctrl .play:hover{background:#fff;color:#16171B}
+.vol{width:100px;accent-color:#86E3AE}
+.p-ad{display:flex;align-items:center;gap:10px;border:1px solid #2E3037;border-radius:12px;padding:7px 12px 7px 7px;max-width:290px}
+.p-ad:hover{border-color:#4A4D55}
+.p-ad img{width:34px;height:34px;border-radius:8px}
+.p-ad span{font-size:12.5px;line-height:1.3;color:#A9ACB3}
+.p-ad span b{color:#F3F1EC}
+.status{font-size:12px;color:#8A8D94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ---------- mobile ---------- */
+/* ---------- responsive ---------- */
 .mobile-only{display:none}
-@media (max-width:1100px){ .p-ad{display:none} }
-@media (max-width:900px){
+@media (max-width:1180px){ .p-ad{display:none} main{padding:24px 28px 36px} }
+@media (max-width:960px){
   .layout{grid-template-columns:1fr}
-  aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}
-  aside.side .dl,aside.side .side-foot{display:none}
-  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
-  .nav button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-  .nav .count{display:none}
-  .navlabel{display:none}
-  main{padding:18px 16px 30px}
+  aside.rail{display:none}
   .mobile-only{display:block}
-  .promo{grid-template-columns:1fr;padding:22px 18px 0}
-  .promo .phone{height:190px;width:170px}
+  main{padding:18px 16px 30px}
+  .top{flex-wrap:wrap;gap:12px}
+  .search{width:100%;margin-left:0}
+  .intro{padding:24px 0 20px}
+  .promo{grid-template-columns:1fr;padding:40px 20px 0}
+  #listCount{display:none}
+  .promo .phone{height:180px;width:170px}
+  .ol{grid-template-columns:1fr;padding:24px 18px}
   .feat-grid{grid-template-columns:1fr}
-  .feat-card .shot{height:160px}
+  .feat-card .shot{height:170px}
   .vol{display:none}
 }
 @media (max-width:520px){
-  .grid{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px 10px}
   .st-about{display:none}
   .st-name{font-size:12.5px}
-  .logo .ini{font-size:22px}
+  .nav{gap:18px}
   .ctrl .prev,.ctrl .next{display:none}
   .player{gap:10px;padding:0 12px}
 }
@@ -236,59 +255,65 @@ body.playing .p-now small{color:var(--live)}
 </template>
 
 <div class="layout">
-  <aside class="side">
-    <a class="brand" href="#"><span class="dot" aria-hidden="true"></span>Radio Maroc Live</a>
-    <div>
-      <p class="navlabel">Radios</p>
-      <nav class="nav" id="nav" aria-label="Catégories"></nav>
+  <!-- Left rail: advertising only -->
+  <aside class="rail" aria-label="Publicité">
+    <div class="rail-head"><span class="tag">Nos partenaires</span></div>
+
+    <div class="ad-fn">
+      <div class="shot"><img src="img/workout.jpg" alt="Séance guidée dans l'app FitnessNoobies"></div>
+      <div class="body">
+        <div class="ad-id"><img src="img/icon.png" alt=""><div><b>FitnessNoobies</b><small>Coach sport · iPhone</small></div></div>
+        <p>Des séances guidées pas à pas, le suivi des repas et du poids. Pensé pour les débutants.</p>
+        <div data-badges></div>
+      </div>
     </div>
-    <div class="dl" id="sideDl">
-      <div class="dl-head"><img src="img/icon.png" alt="">Télécharger l'app</div>
-      <p>FitnessNoobies : votre coach sport gratuit pour débuter.</p>
-      <div data-badges></div>
-    </div>
-    <a class="ol-mini ol-link" href="https://onelanguage.vercel.app/" aria-label="OneLanguage, cours d'allemand en ligne">
-      <img src="img/onelanguage.png" alt="">
-      <span><b>OneLanguage</b>Cours d'allemand en ligne · A1–B2</span>
+
+    <a class="ad-ol ol-link" href="https://onelanguage.vercel.app/#booking">
+      <div class="ad-id"><img src="img/onelanguage.png" alt=""><div><b>OneLanguage</b><small>Zusammenkönner</small></div></div>
+      <h3>L'allemand,<br><em>100% en ligne.</em></h3>
+      <p>Avec un tuteur diplômé d'Allemagne. Cours du soir et du week-end.</p>
+      <div class="lv"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+      <span class="go">Réserver ma place →</span>
     </a>
-    <div class="side-foot"><span class="tag">Pub</span> <span style="color:var(--ink-3);font-size:12px">Ce site est offert par FitnessNoobies et OneLanguage.</span></div>
+
+    <p class="rail-note">Radio Maroc Live est gratuit grâce à nos partenaires.</p>
   </aside>
 
   <main>
-    <div class="top">
+    <header class="top">
+      <a class="brand" href="#"><b>Radio Maroc Live</b><span class="live"><i></i>En direct</span></a>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio"></label>
-    </div>
+    </header>
 
-    <h1>Écouter la radio marocaine en direct</h1>
-    <p class="sub">25 radios du Maroc, gratuites et sans inscription. Choisissez une station et appuyez sur play.</p>
+    <section class="intro">
+      <h1>La radio marocaine,<br><em>en direct.</em></h1>
+      <p class="sub">25 stations du Maroc, gratuites et sans inscription. Choisissez une radio et appuyez sur play.</p>
+    </section>
 
-    <!-- Ad 1: big promo banner -->
+    <!-- FitnessNoobies banner -->
     <section class="promo" aria-label="Publicité FitnessNoobies">
-      <span class="tag">Pub</span>
+      <span class="tag">Publicité</span>
       <div class="copy">
-        <h2>Vous écoutez la radio ?<br><span>Faites votre séance en même temps.</span></h2>
-        <p>FitnessNoobies vous guide pas à pas : quoi faire, combien de répétitions, quand vous reposer. Idéal pour débuter.</p>
+        <h2>Vous écoutez la radio ?<br><em>Faites votre séance en même temps.</em></h2>
+        <p>FitnessNoobies vous guide pas à pas : quoi faire, combien de répétitions, quand vous reposer.</p>
         <ul><li>Séances guidées</li><li>Repas &amp; macros</li><li>Suivi du poids</li></ul>
-        <div data-badges></div>
+        <div class="on-dark"><div data-badges></div></div>
       </div>
       <div class="phone"><img src="img/home.jpg" alt="Écran d'accueil de l'app FitnessNoobies"></div>
     </section>
 
-    <!-- Ad 2 (mobile): download box like the sidebar -->
-    <div class="dl mobile-only" style="margin-bottom:26px">
-      <div class="dl-head"><img src="img/icon.png" alt="">Télécharger l'app</div>
-      <p>FitnessNoobies : votre coach sport gratuit pour débuter.</p>
-      <div data-badges></div>
+    <div class="list-head">
+      <nav class="nav" id="nav" aria-label="Catégories"></nav>
+      <span id="listCount"></span>
     </div>
-
-    <div class="section-head"><h2 id="listTitle">Toutes les radios</h2><span id="listCount"></span></div>
+    <h2 id="listTitle">Toutes les radios</h2>
     <ul class="grid" id="grid" aria-live="polite"></ul>
     <p class="empty" id="empty" hidden>Aucune radio trouvée.</p>
 
     <!-- Partner ad: OneLanguage (German courses) -->
     <section class="ol" aria-label="Publicité OneLanguage">
-      <span class="tag">Pub</span>
+      <span class="tag">Publicité</span>
       <div>
         <div class="ol-brand"><img src="img/onelanguage.png" alt="Logo OneLanguage"><div><b>OneLanguage</b><span>Zusammenkönner — Experts Ensemble</span></div></div>
         <h2>Apprenez l'allemand<br><em>depuis le Maroc.</em></h2>
@@ -307,15 +332,15 @@ body.playing .p-now small{color:var(--live)}
       </ul>
     </section>
 
-    <!-- Ad 3: features -->
+    <!-- FitnessNoobies features -->
     <section class="feat" aria-label="Découvrir FitnessNoobies">
-      <div class="section-head"><h2>Votre musique, votre séance</h2><span class="tag">Pub</span></div>
+      <div class="feat-head"><h2>Votre musique, votre séance.</h2><span class="tag">Publicité</span></div>
       <div class="feat-grid">
         <div class="feat-card"><div class="shot"><img src="img/workout.jpg" alt="Séance guidée" loading="lazy"></div><div class="txt"><b>Séances guidées</b><span>Séries, répétitions et minuteur de repos.</span></div></div>
         <div class="feat-card"><div class="shot"><img src="img/meals.jpg" alt="Suivi des repas" loading="lazy"></div><div class="txt"><b>Repas &amp; macros</b><span>Calories et protéines en quelques secondes.</span></div></div>
         <div class="feat-card"><div class="shot"><img src="img/weight.jpg" alt="Courbe de poids" loading="lazy"></div><div class="txt"><b>Suivi du poids</b><span>Voyez la tendance, pas le bruit du jour.</span></div></div>
       </div>
-      <div class="cta"><p>Gratuit sur iPhone. Android arrive bientôt.</p><div data-badges></div></div>
+      <div class="cta"><p><b>FitnessNoobies</b> · gratuit sur iPhone, Android bientôt.</p><div data-badges></div></div>
     </section>
 
     <footer>
@@ -331,7 +356,7 @@ body.playing .p-now small{color:var(--live)}
 
 <!-- Player -->
 <div class="player" role="region" aria-label="Lecteur radio">
-  <div class="p-logo" id="pLogo"><span class="ini" style="color:#0B0D11">♪</span></div>
+  <div class="p-logo" id="pLogo"><span class="ini">♪</span></div>
   <div class="p-now">
     <small><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span id="pState">Prêt</span></small>
     <b id="pTitle">Choisissez une radio</b>
@@ -355,7 +380,7 @@ const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=ra
 // OneLanguage links get this tag so visits from the radio site can be recognised.
 const ONELANGUAGE_REF = "utm_source=radio-maroc-live&utm_medium=referral";
 
-// Categories in the side menu.
+// Categories shown as tabs above the stations.
 const BANDS = [
   { id:"all",     label:"Toutes les radios" },
   { id:"hits",    label:"Hits" },
