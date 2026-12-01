@@ -1,200 +1,287 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio Maroc Live</title>
-<meta name="description" content="Live Moroccan radio, plus FitnessNoobies: the beginner-friendly fitness app for workouts, meals and weight tracking.">
+<meta name="description" content="Écoutez 25 radios marocaines en direct et gratuitement. Présenté par FitnessNoobies, l'app de sport pour débutants.">
 <link rel="icon" href="img/favicon-32.png">
-<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F4F1EA; --panel:#FFFFFF; --ink:#141414; --ink-2:#55524B; --line:#DAD5C9;
-  --lime:#22C55E; --lime-ink:#0B3D1E; --hot:#FF5A1F; --dial:#141414; --dial-ink:#F4F1EA;
-  --radius:18px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#101110; --panel:#1A1C1A; --ink:#F2F0EA; --ink-2:#A9A69D; --line:#2C2F2C;
-    --lime:#34D399; --lime-ink:#062915; --hot:#FF7A45; --dial:#050605; --dial-ink:#F2F0EA;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#101110; --panel:#1A1C1A; --ink:#F2F0EA; --ink-2:#A9A69D; --line:#2C2F2C;
-  --lime:#34D399; --lime-ink:#062915; --hot:#FF7A45; --dial:#050605; --dial-ink:#F2F0EA;
+  --bg:#0F1115; --side:#15181E; --card:#1C2027; --card-2:#232833; --line:#2A303B;
+  --ink:#F1F3F6; --ink-2:#A3AAB6; --ink-3:#6E7684;
+  --green:#22C55E; --green-ink:#052E16; --red:#C1272D; --live:#FF4D4D;
+  --radius:14px; --side-w:268px; --player-h:76px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding-bottom:96px}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-size:15px;background:transparent;color:var(--ink)}
-.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
-.btn:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(var(--player-h) + 20px)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
-/* top bar */
-header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
-.brand img{width:34px;height:34px;border-radius:9px}
-.onair{font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px}
-.onair i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-body.playing .onair i{background:var(--hot);box-shadow:0 0 0 4px color-mix(in srgb,var(--hot) 30%,transparent);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.35}}
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh}
+aside.side{background:var(--side);border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+main{padding:22px 28px 40px;min-width:0}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 56px}
-.hero h1{font-size:clamp(44px,7vw,92px)}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero p.lead{font-size:19px;color:var(--ink-2);max-width:520px;margin:22px 0 28px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.phone{justify-self:center;width:min(300px,80vw);border:10px solid var(--ink);border-radius:42px;overflow:hidden;transform:rotate(3deg);box-shadow:-18px 18px 0 var(--lime)}
-.badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--ink-2)}
+/* ---------- brand + nav ---------- */
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--ink-3)}
+body.playing .brand .dot{background:var(--live);box-shadow:0 0 0 4px rgba(255,77,77,.22);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.navlabel{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px 10px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;border-radius:10px;padding:9px 10px;text-align:left;cursor:pointer;color:var(--ink-2);font-weight:600}
+.nav button:hover{background:var(--card);color:var(--ink)}
+.nav button[aria-pressed="true"]{background:var(--card-2);color:var(--ink)}
+.nav .count{font-size:12px;color:var(--ink-3);font-weight:500}
 
-/* tuner */
-section.tuner{background:var(--dial);color:var(--dial-ink);border-radius:28px;padding:28px 22px 26px;margin-bottom:72px}
-.tuner-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.tuner-head h2{font-size:clamp(28px,4vw,40px)}
-.tuner-head p{margin:6px 0 0;color:#A9A69D;max-width:520px}
-.bands{display:flex;gap:8px;flex-wrap:wrap}
-.band{background:transparent;color:var(--dial-ink);border:1.5px solid #3A3D3A;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
-.band[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
-.scale{position:relative;margin:26px 0 8px;height:64px;border-top:1.5px solid #3A3D3A;border-bottom:1.5px solid #3A3D3A;
-  background:repeating-linear-gradient(90deg,#3A3D3A 0 1px,transparent 1px 12px) bottom/100% 14px no-repeat,
-             repeating-linear-gradient(90deg,#6B6E6A 0 2px,transparent 2px 60px) bottom/100% 26px no-repeat}
-.scale .nums{position:absolute;inset:6px 0 auto;display:flex;justify-content:space-between;font-size:11px;color:#7C7F7A;padding:0 4px}
-.needle{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--hot);border-radius:2px;left:0;transition:left .45s cubic-bezier(.3,1.4,.5,1)}
-.stations{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.st{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1B1D1B;color:var(--dial-ink);border:1.5px solid transparent;border-radius:14px;padding:12px;cursor:pointer;font:inherit}
-.st:hover{border-color:#3A3D3A}
-.st[aria-current="true"]{border-color:var(--lime)}
-.st .freq{font-size:12px;color:var(--lime);min-width:54px}
-.st .meta{min-width:0}
-.st .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .tags{font-size:12px;color:#8E918C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.status{font-size:13px;color:#A9A69D;margin-top:14px;min-height:20px}
+/* ---------- download box (ad) ---------- */
+.dl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
+.dl-head{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.dl-head img{width:34px;height:34px;border-radius:8px}
+.dl p{margin:8px 0 12px;color:var(--ink-2);font-size:13px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #8A8F98;border-radius:9px;padding:6px 12px 6px 10px;color:#fff;line-height:1.05;text-align:left;min-width:142px}
+.badge svg{width:22px;height:22px;flex:none}
+.badge small{display:block;font-size:9.5px;font-weight:500;letter-spacing:.01em}
+.badge b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.badge.soon{opacity:.45;cursor:default}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 
-/* features */
-.sec-title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
-.sec-title h2{font-size:clamp(32px,5vw,56px)}
-.sec-title p{color:var(--ink-2);max-width:420px;margin:0}
-.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}
-.shot{flex:0 0 220px;scroll-snap-align:start;margin:0}
-.shot img{border-radius:22px;border:2px solid var(--ink)}
-.shot figcaption{margin-top:10px;font-size:14px}
-.shot b{display:block;font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:64px 0}
-.step{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px}
-.step .n{font-size:13px;color:var(--hot)}
-.step h3{font-size:22px;margin:8px 0}
-.step p{margin:0;color:var(--ink-2)}
-.cta-band{background:var(--lime);color:var(--lime-ink);border-radius:28px;padding:40px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:56px}
-.cta-band h2{font-size:clamp(28px,4vw,44px)}
-.cta-band .btn{background:var(--lime-ink);border-color:var(--lime-ink);color:#fff}
-footer{border-top:1.5px solid var(--line);padding:24px 0;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer nav{display:flex;gap:16px;flex-wrap:wrap}
+/* ---------- top bar ---------- */
+.top{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px}
+.search svg{width:18px;height:18px;color:var(--ink-3);flex:none}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit}
+.search input::placeholder{color:var(--ink-3)}
+.menu-btn{display:none}
 
-/* sticky player */
-.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:760px;margin:0 auto;background:var(--panel);border:2px solid var(--ink);border-radius:999px;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.play{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
-.play svg{width:20px;height:20px}
-.now{flex:1;min-width:0}
-.now .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-.now .title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 4px;line-height:1.15}
+.sub{color:var(--ink-2);margin:0 0 20px}
+
+/* ---------- hero ad banner ---------- */
+.promo{position:relative;display:grid;grid-template-columns:1.3fr .7fr;gap:10px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,#16432B 0%,#122019 45%,#151A20 100%);border:1px solid #24553A;border-radius:20px;padding:26px 28px 0 28px;margin-bottom:28px;overflow:hidden}
+.promo .tag{position:absolute;top:12px;right:14px;border-color:#2F6A49;color:#7FD3A3}
+.promo h2{font-size:clamp(22px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+.promo h2 span{color:var(--green)}
+.promo p{color:#C5D3CB;margin:0 0 16px;max-width:440px}
+.promo ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.promo li{font-size:13px;font-weight:600;background:rgba(34,197,94,.12);color:#9BE7B8;border-radius:999px;padding:5px 11px}
+.promo .copy{padding-bottom:26px}
+.promo .phone{align-self:end;justify-self:center;width:min(210px,100%);border:7px solid #0A0C0F;border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;height:250px}
+.promo .phone img{width:100%}
+.promo .badges{justify-content:flex-start}
+
+/* ---------- station grid ---------- */
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 14px}
+.section-head h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
+.section-head span{color:var(--ink-3);font-size:13px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 16px}
+.st{position:relative}
+.st-btn{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.logo{position:relative;aspect-ratio:1;border-radius:var(--radius);background:#fff;overflow:hidden;display:grid;place-items:center;transition:transform .15s}
+.st-btn:hover .logo{transform:translateY(-3px)}
+.logo img{width:78%;height:78%;object-fit:contain}
+.logo .ini{font-weight:800;font-size:30px;letter-spacing:-.02em;color:#fff}
+.logo .playing-ov{position:absolute;inset:0;background:rgba(10,12,16,.55);display:none;place-items:center}
+.st[aria-current="true"] .logo{outline:3px solid var(--green);outline-offset:2px}
+.st[aria-current="true"] .playing-ov{display:grid}
+.st-name{display:block;margin-top:9px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-about{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-about.down{color:#D9A441}
+.fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(15,17,21,.72);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.st:hover .fav,.fav[aria-pressed="true"],.fav:focus-visible{opacity:1}
+.fav svg{width:16px;height:16px}
+.fav[aria-pressed="true"] svg{fill:#FFC53D;stroke:#FFC53D}
+.empty{color:var(--ink-2);padding:30px 0}
+
+/* native ad tile inside the grid */
+.ad-tile .logo{background:linear-gradient(160deg,#1E5C3A,#0F2A1C)}
+.ad-tile .logo img{width:56%;height:56%;border-radius:18%}
+.ad-tile .tag{position:absolute;left:8px;top:8px;border-color:#2F6A49;color:#9BE7B8;background:rgba(0,0,0,.25)}
+
+/* ---------- eq bars ---------- */
 .eq{display:flex;gap:3px;align-items:flex-end;height:22px}
-.eq span{width:4px;height:4px;background:var(--lime);border-radius:2px}
+.eq span{width:4px;height:4px;background:var(--green);border-radius:2px}
 body.playing .eq span{animation:eq .9s infinite ease-in-out}
 .eq span:nth-child(2){animation-delay:-.3s}.eq span:nth-child(3){animation-delay:-.6s}.eq span:nth-child(4){animation-delay:-.15s}
 @keyframes eq{0%,100%{height:4px}50%{height:22px}}
-.vol{width:96px;accent-color:var(--lime)}
-.get{padding:10px 16px;font-size:13px}
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:12px}
-  .phone{order:-1;width:min(230px,62vw);margin:10px 0 18px}
-  .steps{grid-template-columns:1fr}
+
+/* ---------- features (ad) ---------- */
+.feat{margin-top:40px;background:var(--side);border:1px solid var(--line);border-radius:20px;padding:24px}
+.feat .section-head{margin-top:0}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat-card{background:var(--card);border-radius:var(--radius);overflow:hidden}
+.feat-card .shot{height:200px;overflow:hidden;background:#fff}
+.feat-card .shot img{width:100%}
+.feat-card div.txt{padding:14px}
+.feat-card b{display:block;font-size:15px}
+.feat-card span{color:var(--ink-2);font-size:13.5px}
+.feat .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+.feat .cta p{margin:0;color:var(--ink-2)}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer nav{display:flex;gap:14px}
+footer a:hover{color:var(--ink)}
+
+/* ---------- player ---------- */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--player-h);background:#0B0D11;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px}
+.p-logo{width:50px;height:50px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.p-logo img{width:80%;height:80%;object-fit:contain}
+.p-logo .ini{font-weight:800;color:#fff;font-size:18px}
+.p-now{min-width:0;flex:1}
+.p-now small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+body.playing .p-now small{color:var(--live)}
+.p-now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.ctrl{display:flex;align-items:center;gap:8px}
+.ctrl button{background:none;border:0;cursor:pointer;color:var(--ink-2);width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.ctrl button:hover{color:var(--ink);background:var(--card)}
+.ctrl svg{width:20px;height:20px}
+.ctrl .play{width:46px;height:46px;background:var(--ink);color:#0B0D11}
+.ctrl .play:hover{background:#fff;color:#0B0D11}
+.vol{width:100px;accent-color:var(--green)}
+.p-ad{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px 7px 7px;max-width:300px}
+.p-ad img{width:36px;height:36px;border-radius:8px}
+.p-ad span{font-size:12.5px;line-height:1.3;color:var(--ink-2)}
+.p-ad span b{color:var(--ink)}
+.status{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- mobile ---------- */
+.mobile-only{display:none}
+@media (max-width:1100px){ .p-ad{display:none} }
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  aside.side .dl,aside.side .side-foot{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
+  .nav button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .nav .count{display:none}
+  .navlabel{display:none}
+  main{padding:18px 16px 30px}
+  .mobile-only{display:block}
+  .promo{grid-template-columns:1fr;padding:22px 18px 0}
+  .promo .phone{height:190px;width:170px}
+  .feat-grid{grid-template-columns:1fr}
+  .feat-card .shot{height:160px}
   .vol{display:none}
 }
-@media (max-width:480px){ .get{display:none} .player{border-radius:22px} }
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .st-about{display:none}
+  .st-name{font-size:12.5px}
+  .logo .ini{font-size:22px}
+  .ctrl .prev,.ctrl .next{display:none}
+  .player{gap:10px;padding:0 12px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#"><img src="img/icon.png" alt="">Radio Maroc Live</a>
-    <span class="onair mono"><i></i><span id="onairText">Off air</span></span>
-  </header>
 
-  <section class="hero">
+<!-- Reusable store badges -->
+<template id="badgesTpl">
+  <div class="badges">
+    <a class="badge store" href="#" aria-label="Télécharger FitnessNoobies dans l'App Store">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.23 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.28-1.27 3.13-2.52.99-1.45 1.39-2.85 1.42-2.92-.03-.01-2.72-1.04-2.71-4.14zM13.8 4.98c.71-.86 1.19-2.06 1.06-3.26-1.03.04-2.27.69-3.01 1.55-.66.76-1.24 1.98-1.08 3.16 1.14.09 2.31-.58 3.03-1.45z"/></svg>
+      <span><small>Télécharger dans</small><b>l'App Store</b></span>
+    </a>
+    <span class="badge soon" aria-label="Bientôt sur Google Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.9 2.2c1 .6 1 1.6 0 2.2l-3.9 2.2z"/><path fill="#FF3A44" d="m16.6 15.3-3.3-3.3-9.7 9.7c.4.2.9.2 1.4-.1l11.6-6.3z"/><path fill="#00F076" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.7 9.7 3.3-3.3z"/></svg>
+      <span><small>Bientôt sur</small><b>Google Play</b></span>
+    </span>
+  </div>
+</template>
+
+<div class="layout">
+  <aside class="side">
+    <a class="brand" href="#"><span class="dot" aria-hidden="true"></span>Radio Maroc Live</a>
     <div>
-      <h1>Press play.<br>Then <em>press start.</em></h1>
-      <p class="lead">25 live Moroccan stations while you train, plus FitnessNoobies, the app that turns "I don't know where to start" into a plan you actually follow.</p>
-      <div class="ctas">
-        <button class="btn primary" id="heroPlay" type="button">▶ Start the radio</button>
-        <a class="btn store" href="#">Get the app on iPhone</a>
-      </div>
-      <div class="badges mono"><span>✓ Beginner-first workouts</span><span>✓ Meal & macro logging</span><span>✓ Weight trend tracking</span></div>
+      <p class="navlabel">Radios</p>
+      <nav class="nav" id="nav" aria-label="Catégories"></nav>
     </div>
-    <img class="phone" src="img/home.jpg" alt="FitnessNoobies home screen showing today's workout, meals and weight">
-  </section>
-
-  <section class="tuner" aria-labelledby="tunerTitle">
-    <div class="tuner-head">
-      <div>
-        <h2 id="tunerTitle">Radio Maroc</h2>
-        <p>Hits, rap, chaabi, Amazigh, sport. Pick a band and spin the dial. Live, free, no sign-up.</p>
-      </div>
-      <div class="bands" role="group" aria-label="Music style" id="bands"></div>
+    <div class="dl" id="sideDl">
+      <div class="dl-head"><img src="img/icon.png" alt="">Télécharger l'app</div>
+      <p>FitnessNoobies : votre coach sport gratuit pour débuter.</p>
+      <div data-badges></div>
     </div>
-    <div class="scale mono" aria-hidden="true"><div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="needle" id="needle"></div></div>
-    <ul class="stations" id="stations" aria-live="polite"></ul>
-    <div class="status mono" id="status"></div>
-  </section>
+    <div class="side-foot"><span class="tag">Pub</span> <span style="color:var(--ink-3);font-size:12px">Ce site est offert par FitnessNoobies.</span></div>
+  </aside>
 
-  <div class="sec-title">
-    <h2>What's inside<br>the app</h2>
-    <p>Built for first-timers: clear steps, no jargon, and progress you can see from week one.</p>
-  </div>
-  <div class="reel">
-    <figure class="shot"><img src="img/onboarding.jpg" alt="Onboarding screen" loading="lazy"><figcaption><b>Set your goal</b>Lose, gain or get fit — the plan adapts.</figcaption></figure>
-    <figure class="shot"><img src="img/workout.jpg" alt="Active workout screen" loading="lazy"><figcaption><b>Guided workouts</b>Sets, reps and rest timers, step by step.</figcaption></figure>
-    <figure class="shot"><img src="img/exercises.jpg" alt="Exercise library" loading="lazy"><figcaption><b>Exercise library</b>Every move explained for beginners.</figcaption></figure>
-    <figure class="shot"><img src="img/meals.jpg" alt="Meal logging screen" loading="lazy"><figcaption><b>Meals & macros</b>Log food fast, see calories and protein.</figcaption></figure>
-    <figure class="shot"><img src="img/weight.jpg" alt="Weight history chart" loading="lazy"><figcaption><b>Weight trend</b>Watch the line move, not the daily noise.</figcaption></figure>
-  </div>
+  <main>
+    <div class="top">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio"></label>
+    </div>
 
-  <div class="steps">
-    <div class="step"><span class="n mono">01 / TUNE IN</span><h3>Pick your station</h3><p>Hits for cardio, rap for lifting, chaabi for the cool-down. Pick what gets you moving.</p></div>
-    <div class="step"><span class="n mono">02 / OPEN THE APP</span><h3>Follow today's plan</h3><p>FitnessNoobies tells you exactly what to do, how many reps, and when to rest.</p></div>
-    <div class="step"><span class="n mono">03 / LOG IT</span><h3>See the progress</h3><p>Track workouts, meals and weight in one place and watch your streak grow.</p></div>
-  </div>
+    <h1>Écouter la radio marocaine en direct</h1>
+    <p class="sub">25 radios du Maroc, gratuites et sans inscription. Choisissez une station et appuyez sur play.</p>
 
-  <div class="cta-band">
-    <h2>Your first workout<br>is one tap away.</h2>
-    <a class="btn store" href="#">Download FitnessNoobies</a>
-  </div>
+    <!-- Ad 1: big promo banner -->
+    <section class="promo" aria-label="Publicité FitnessNoobies">
+      <span class="tag">Pub</span>
+      <div class="copy">
+        <h2>Vous écoutez la radio ?<br><span>Faites votre séance en même temps.</span></h2>
+        <p>FitnessNoobies vous guide pas à pas : quoi faire, combien de répétitions, quand vous reposer. Idéal pour débuter.</p>
+        <ul><li>Séances guidées</li><li>Repas &amp; macros</li><li>Suivi du poids</li></ul>
+        <div data-badges></div>
+      </div>
+      <div class="phone"><img src="img/home.jpg" alt="Écran d'accueil de l'app FitnessNoobies"></div>
+    </section>
 
-  <footer>
-    <span>© <span id="yr"></span> FitnessNoobies. Radio streams belong to their broadcasters. Station list based on radio-maroc.org; links via Radio Browser.</span>
-    <nav>
-      <a href="https://claude.ai/artifact/7qQhTGBZwP8G1PY57QCUWc">Privacy</a>
-      <a href="https://claude.ai/artifact/T1BarDcZgRP69ZyGvUstG7">Terms</a>
-      <a href="https://claude.ai/artifact/DSMYX9y2WDFkAoW8aV1mcM">Support</a>
-    </nav>
-  </footer>
+    <!-- Ad 2 (mobile): download box like the sidebar -->
+    <div class="dl mobile-only" style="margin-bottom:26px">
+      <div class="dl-head"><img src="img/icon.png" alt="">Télécharger l'app</div>
+      <p>FitnessNoobies : votre coach sport gratuit pour débuter.</p>
+      <div data-badges></div>
+    </div>
+
+    <div class="section-head"><h2 id="listTitle">Toutes les radios</h2><span id="listCount"></span></div>
+    <ul class="grid" id="grid" aria-live="polite"></ul>
+    <p class="empty" id="empty" hidden>Aucune radio trouvée.</p>
+
+    <!-- Ad 3: features -->
+    <section class="feat" aria-label="Découvrir FitnessNoobies">
+      <div class="section-head"><h2>Votre musique, votre séance</h2><span class="tag">Pub</span></div>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="shot"><img src="img/workout.jpg" alt="Séance guidée" loading="lazy"></div><div class="txt"><b>Séances guidées</b><span>Séries, répétitions et minuteur de repos.</span></div></div>
+        <div class="feat-card"><div class="shot"><img src="img/meals.jpg" alt="Suivi des repas" loading="lazy"></div><div class="txt"><b>Repas &amp; macros</b><span>Calories et protéines en quelques secondes.</span></div></div>
+        <div class="feat-card"><div class="shot"><img src="img/weight.jpg" alt="Courbe de poids" loading="lazy"></div><div class="txt"><b>Suivi du poids</b><span>Voyez la tendance, pas le bruit du jour.</span></div></div>
+      </div>
+      <div class="cta"><p>Gratuit sur iPhone. Android arrive bientôt.</p><div data-badges></div></div>
+    </section>
+
+    <footer>
+      <span>© <span id="yr"></span> Radio Maroc Live · offert par FitnessNoobies. Les flux et logos appartiennent à leurs radios.</span>
+      <nav>
+        <a href="https://claude.ai/artifact/7qQhTGBZwP8G1PY57QCUWc">Confidentialité</a>
+        <a href="https://claude.ai/artifact/T1BarDcZgRP69ZyGvUstG7">Conditions</a>
+        <a href="https://claude.ai/artifact/DSMYX9y2WDFkAoW8aV1mcM">Support</a>
+      </nav>
+    </footer>
+  </main>
 </div>
 
-<div class="player" role="region" aria-label="Radio player">
-  <button class="play" id="play" type="button" aria-label="Play"><svg id="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
-  <div class="now"><div class="label mono" id="nowLabel">Ready</div><div class="title" id="nowTitle">Choose a station</div></div>
-  <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<!-- Player -->
+<div class="player" role="region" aria-label="Lecteur radio">
+  <div class="p-logo" id="pLogo"><span class="ini" style="color:#0B0D11">♪</span></div>
+  <div class="p-now">
+    <small><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span id="pState">Prêt</span></small>
+    <b id="pTitle">Choisissez une radio</b>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="ctrl">
+    <button class="prev" id="prev" type="button" aria-label="Radio précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="play" id="play" type="button" aria-label="Lecture"><svg id="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+    <button class="next" id="next" type="button" aria-label="Radio suivante"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
   <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
-  <a class="btn primary get store" href="#">Get the app</a>
+  <a class="p-ad store" href="#"><img src="img/icon.png" alt=""><span><b>FitnessNoobies</b><br>Entraînez-vous en musique →</span></a>
 </div>
 
 <audio id="audio" preload="none"></audio>
@@ -203,59 +290,83 @@ body.playing .eq span{animation:eq .9s infinite ease-in-out}
 /* ===== Settings you can edit ===== */
 const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=radio-site&mt=8";
 
-// Bands shown as buttons on the tuner.
+// Categories in the side menu.
 const BANDS = [
+  { id:"all",     label:"Toutes les radios" },
   { id:"hits",    label:"Hits" },
-  { id:"urban",   label:"Rap & Urban" },
+  { id:"urban",   label:"Rap & Urbain" },
   { id:"chaabi",  label:"Chaabi & Tarab" },
   { id:"amazigh", label:"Amazigh" },
-  { id:"talk",    label:"Talk & Sport" },
+  { id:"talk",    label:"Infos & Sport" },
+  { id:"fav",     label:"★ Mes favoris" },
 ];
 
 // Moroccan stations (list from radio-maroc.org). Streams are the broadcasters' own,
-// found in the free Radio Browser directory. "uuid" lets the page fetch each
-// station's latest stream link and health check from Radio Browser on every visit.
+// found in the free Radio Browser directory. "uuid" lets the page fetch each station's
+// latest stream link, logo and health check from Radio Browser on every visit.
 const STATIONS = [
-  { name:"Hit Radio", band:"hits", about:"Pop & urban hits", url:"https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3", uuid:"5a23e61f-3313-469d-9346-b07b63ca5b2b" },
-  { name:"Medi1 Hits", band:"hits", about:"International & Arabic hits", url:"https://cdn.live.easybroadcast.io/medi1radio/Hits", uuid:"7401ca62-221f-42eb-9115-5aed9e71dddd" },
-  { name:"U Radio", band:"hits", about:"80s to today's pop", url:"https://uradio-aac.ice.infomaniak.ch/uradio.aac", uuid:"0bb1d938-2f1e-4ff5-8c43-2fa25ae65f68" },
-  { name:"Radio Star Maroc", band:"hits", about:"Moroccan pop & hits", url:"https://a2.asurahosting.com:6100/radio.mp3", uuid:"3537590f-8d22-40b9-82d8-cd7dd1a5de44" },
-  { name:"MFM Radio", band:"hits", about:"Hits & Moroccan music", url:"https://a5.asurahosting.com:7980/radio.mp3", uuid:"948f53ca-9253-4383-8339-83aea217ec17" },
-  { name:"Ness Radio", band:"hits", about:"Eclectic music", url:"https://radio.nessradio.net:8212/nessradio-hd", uuid:"4e98fd49-4a3b-4b9a-b9ad-ec28914a3951" },
-  { name:"R212", band:"hits", about:"Moroccan web radio", url:"https://listen.radioking.com/radio/330070/stream/390475", uuid:"0867f945-ce8d-423f-b4b4-52030b28ad6e" },
-  { name:"Aswat", band:"hits", about:"Arabic pop & classic hits", url:"https://broadcast.ice.infomaniak.ch/aswat-high.mp3", uuid:"125ec344-a2a1-4e36-8f66-77401f457d20" },
+  { name:"Hit Radio", band:"hits", about:"Hits pop & urbains", url:"https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3", uuid:"5a23e61f-3313-469d-9346-b07b63ca5b2b" },
+  { name:"Medi1 Hits", band:"hits", about:"Hits internationaux & arabes", url:"https://cdn.live.easybroadcast.io/medi1radio/Hits", uuid:"7401ca62-221f-42eb-9115-5aed9e71dddd" },
+  { name:"U Radio", band:"hits", about:"Pop des années 80 à nos jours", url:"https://uradio-aac.ice.infomaniak.ch/uradio.aac", uuid:"0bb1d938-2f1e-4ff5-8c43-2fa25ae65f68" },
+  { name:"Radio Star Maroc", band:"hits", about:"Pop & hits marocains", url:"https://a2.asurahosting.com:6100/radio.mp3", uuid:"3537590f-8d22-40b9-82d8-cd7dd1a5de44" },
+  { name:"MFM Radio", band:"hits", about:"Hits & musique marocaine", url:"https://a5.asurahosting.com:7980/radio.mp3", uuid:"948f53ca-9253-4383-8339-83aea217ec17" },
+  { name:"Ness Radio", band:"hits", about:"Musique éclectique", url:"https://radio.nessradio.net:8212/nessradio-hd", uuid:"4e98fd49-4a3b-4b9a-b9ad-ec28914a3951" },
+  { name:"R212", band:"hits", about:"Web radio marocaine", url:"https://listen.radioking.com/radio/330070/stream/390475", uuid:"0867f945-ce8d-423f-b4b4-52030b28ad6e" },
+  { name:"Aswat", band:"hits", about:"Pop arabe & classiques", url:"https://broadcast.ice.infomaniak.ch/aswat-high.mp3", uuid:"125ec344-a2a1-4e36-8f66-77401f457d20" },
   { name:"Skyrock Casablanca", band:"urban", about:"Rap & hip-hop, Casablanca", url:"https://icecast.skyrock.net/s/casa_aac_64k", uuid:"66c753bc-f48c-4ad9-bdea-b272c7125fa8" },
-  { name:"Rap Lbeldi Maroc", band:"urban", about:"Moroccan rap, FR & AR", url:"https://stream.zeno.fm/ivdufrl7q0quv", uuid:"6a11c952-ea0c-4887-99a3-96b0139ee3fc" },
-  { name:"DJ Tekness Mixes", band:"urban", about:"Moroccan house & techno", url:"https://stream.zeno.fm/xcmv558wquhvv", uuid:"a1506bae-2b7d-439b-97d2-b733efbce499" },
+  { name:"Rap Lbeldi Maroc", band:"urban", about:"Rap marocain FR & AR", url:"https://stream.zeno.fm/ivdufrl7q0quv", uuid:"6a11c952-ea0c-4887-99a3-96b0139ee3fc" },
+  { name:"DJ Tekness Mixes", band:"urban", about:"House & techno marocaine", url:"https://stream.zeno.fm/xcmv558wquhvv", uuid:"a1506bae-2b7d-439b-97d2-b733efbce499" },
   { name:"Tarab Radio", band:"chaabi", about:"Tarab & oldies", url:"https://stream.zeno.fm/fy8achbq97zuv", uuid:"26c23dc4-1b31-473c-a9c4-746d9c7ae77b" },
-  { name:"Medi1 Tarab", band:"chaabi", about:"Oriental tarab", url:"https://cdn.live.easybroadcast.io/medi1radio/Tarab", uuid:"2067f466-399f-440b-9b32-70d8832eb46b" },
-  { name:"Yabiladi Chaabi", band:"chaabi", about:"Non-stop chaabi", url:"https://radio.yabiladi.com:8102/;stream.mp3", uuid:"9d874da9-550c-4176-a595-8ee83e0c72bc" },
-  { name:"Zine Bladi", band:"chaabi", about:"Moroccan classics", url:"https://asmaki.ma:8000/radio.mp3", uuid:"e68ac2a4-9abc-4eea-a390-b0426864e503" },
-  { name:"Chada FM", band:"chaabi", about:"Moroccan & Arabic music", url:"https://stream.bodkas.com/playlist?id=chadafmradio", uuid:"f622d310-df86-4ffb-850e-4941e364c22b" },
-  { name:"Adwaa FM", band:"chaabi", about:"Moroccan music", url:"https://stream.zeno.fm/5bxh2nh0x1zuv", uuid:"13d978d5-c986-476d-9434-12d29c98a592" },
-  { name:"Radio Azawan", band:"amazigh", about:"Amazigh music", url:"https://az-maroc.ice.infomaniak.ch/az-maroc-128.mp3", uuid:"49545fc3-653c-4e36-b250-359024629b45" },
-  { name:"Radio Atbir", band:"amazigh", about:"Amazigh songs from the Souss", url:"https://stream-156.zeno.fm/bqdbb6hd0neuv?zs=VGAZo-zKSX-08bLa8RiUVg", uuid:"b02d5054-6f8e-474e-84e3-960ae08dae8e" },
-  { name:"Radio Mars", band:"talk", about:"Sport radio", url:"https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", uuid:"f437a938-2f30-4109-8f52-cbb599e11b03" },
-  { name:"Med Radio", band:"talk", about:"News & talk", url:"https://medradio.ice.infomaniak.ch/medradio-128.mp3", uuid:"a5acbf43-ebe5-41b9-aba0-a21388484e39" },
-  { name:"Atlantic Radio", band:"talk", about:"News, business & music", url:"https://atlantic-sonic.nindohost.net:9300/stream", uuid:"59e32ce5-1f43-4062-b244-efea57ba40cf" },
-  { name:"Medina FM", band:"talk", about:"Talk & Moroccan music", url:"https://medinafm.ice.infomaniak.ch/medinafm-64.mp3", uuid:"0502df2d-a93e-4d8a-8547-ae9d341a1128" },
-  { name:"CAP Radio", band:"talk", about:"News & music", url:"https://listen.radioking.com/radio/710810/stream/776366", uuid:"ee24e505-e4e1-4a52-b036-544358008808" },
-  { name:"Radio Manarat", band:"talk", about:"Culture & education", url:"https://listen.radioking.com/radio/252934/stream/297385", uuid:"2c260d07-110c-473c-8a7f-df4b937b31a8" }
+  { name:"Medi1 Tarab", band:"chaabi", about:"Tarab oriental", url:"https://cdn.live.easybroadcast.io/medi1radio/Tarab", uuid:"2067f466-399f-440b-9b32-70d8832eb46b" },
+  { name:"Yabiladi Chaabi", band:"chaabi", about:"Chaabi non-stop", url:"https://radio.yabiladi.com:8102/;stream.mp3", uuid:"9d874da9-550c-4176-a595-8ee83e0c72bc" },
+  { name:"Zine Bladi", band:"chaabi", about:"Classiques marocains", url:"https://asmaki.ma:8000/radio.mp3", uuid:"e68ac2a4-9abc-4eea-a390-b0426864e503" },
+  { name:"Chada FM", band:"chaabi", about:"Musique marocaine & arabe", url:"https://stream.bodkas.com/playlist?id=chadafmradio", uuid:"f622d310-df86-4ffb-850e-4941e364c22b" },
+  { name:"Adwaa FM", band:"chaabi", about:"Musique marocaine", url:"https://stream.zeno.fm/5bxh2nh0x1zuv", uuid:"13d978d5-c986-476d-9434-12d29c98a592" },
+  { name:"Radio Azawan", band:"amazigh", about:"Musique amazighe", url:"https://az-maroc.ice.infomaniak.ch/az-maroc-128.mp3", uuid:"49545fc3-653c-4e36-b250-359024629b45" },
+  { name:"Radio Atbir", band:"amazigh", about:"Chansons amazighes du Souss", url:"https://stream-156.zeno.fm/bqdbb6hd0neuv?zs=VGAZo-zKSX-08bLa8RiUVg", uuid:"b02d5054-6f8e-474e-84e3-960ae08dae8e" },
+  { name:"Radio Mars", band:"talk", about:"Radio 100% sport", url:"https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", uuid:"f437a938-2f30-4109-8f52-cbb599e11b03" },
+  { name:"Med Radio", band:"talk", about:"Infos & débats", url:"https://medradio.ice.infomaniak.ch/medradio-128.mp3", uuid:"a5acbf43-ebe5-41b9-aba0-a21388484e39" },
+  { name:"Atlantic Radio", band:"talk", about:"Infos, économie & musique", url:"https://atlantic-sonic.nindohost.net:9300/stream", uuid:"59e32ce5-1f43-4062-b244-efea57ba40cf" },
+  { name:"Medina FM", band:"talk", about:"Débats & musique marocaine", url:"https://medinafm.ice.infomaniak.ch/medinafm-64.mp3", uuid:"0502df2d-a93e-4d8a-8547-ae9d341a1128" },
+  { name:"CAP Radio", band:"talk", about:"Infos & musique", url:"https://listen.radioking.com/radio/710810/stream/776366", uuid:"ee24e505-e4e1-4a52-b036-544358008808" },
+  { name:"Radio Manarat", band:"talk", about:"Culture & éducation", url:"https://listen.radioking.com/radio/252934/stream/297385", uuid:"2c260d07-110c-473c-8a7f-df4b937b31a8" }
 ];
 const MIRRORS = ["https://de1.api.radio-browser.info","https://fi1.api.radio-browser.info","https://de2.api.radio-browser.info"];
+// Logo tile colours used when a station has no logo.
+const TILE_COLORS = ["#C1272D","#006233","#1F6FEB","#8B5CF6","#D97706","#0EA5A4","#DB2777"];
 /* ================================= */
 
 const $ = s => document.querySelector(s);
-const audio = $("#audio"), statusEl = $("#status"), list = $("#stations");
+const audio = $("#audio"), grid = $("#grid"), statusEl = $("#status");
+
+// Store badges everywhere + all links to the App Store
+document.querySelectorAll("[data-badges]").forEach(el => el.replaceWith($("#badgesTpl").content.cloneNode(true)));
 document.querySelectorAll(".store").forEach(a => { a.href = APP_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
 $("#yr").textContent = new Date().getFullYear();
-
-let stations = [], current = -1, band = BANDS[0], checked = false;
 
 function safeGet(k){ try { return localStorage.getItem(k); } catch { return null; } }
 function safeSet(k,v){ try { localStorage.setItem(k,v); } catch {} }
 
-// Refresh links + health from Radio Browser (free, no key). If it is unreachable, the built-in links are used.
+let favs = new Set(JSON.parse(safeGet("rml-favs") || "[]"));
+let band = BANDS.find(b => b.id === safeGet("rml-band")) || BANDS[0];
+let query = "";
+let visible = [];       // stations currently shown (play order)
+let current = null;     // station object playing
+
+function initials(name){ return name.replace(/radio/ig,"").trim().split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase() || "R"; }
+function color(s){ return TILE_COLORS[STATIONS.indexOf(s) % TILE_COLORS.length]; }
+
+function logoInto(el, s){
+  el.innerHTML = "";
+  const fallback = () => { el.innerHTML = `<span class="ini">${initials(s.name)}</span>`; el.style.background = color(s); };
+  if (!s.logo) return fallback();
+  el.style.background = "#fff";
+  const img = new Image(); img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+  img.onerror = fallback; img.src = s.logo;
+  el.appendChild(img);
+}
+
+// ---------- directory refresh (links, logos, health) ----------
 async function refreshFromDirectory(){
   const ids = STATIONS.map(s => s.uuid).join(",");
   for (const m of MIRRORS){
@@ -268,6 +379,7 @@ async function refreshFromDirectory(){
         const x = info[s.uuid]; if (!x) continue;
         const fresh = x.url_resolved || x.url;
         if (fresh && fresh.startsWith("https://")) s.url = fresh;
+        if (x.favicon && x.favicon.startsWith("https://")) s.logo = x.favicon;
         s.down = x.lastcheckok === 0;
         s.mirror = m;
       }
@@ -277,88 +389,125 @@ async function refreshFromDirectory(){
   return false;
 }
 
-function renderBands(){
-  const wrap = $("#bands"); wrap.innerHTML = "";
+// ---------- rendering ----------
+function renderNav(){
+  const nav = $("#nav"); nav.innerHTML = "";
   BANDS.forEach(b => {
+    const n = b.id === "all" ? STATIONS.length : b.id === "fav" ? favs.size : STATIONS.filter(s => s.band === b.id).length;
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "band"; btn.textContent = b.label;
-    btn.setAttribute("aria-pressed", b === band);
-    btn.onclick = () => selectBand(b);
-    wrap.appendChild(btn);
+    btn.type = "button"; btn.setAttribute("aria-pressed", b === band);
+    btn.innerHTML = `<span></span><span class="count">${n}</span>`;
+    btn.firstChild.textContent = b.label;
+    btn.onclick = () => { band = b; safeSet("rml-band", b.id); renderNav(); renderGrid(); };
+    nav.appendChild(btn);
   });
 }
 
-function selectBand(b){
-  band = b; renderBands(); safeSet("fn-band", b.id);
-  // Working stations first; ones that failed the directory's last check go to the end.
-  stations = STATIONS.filter(s => s.band === b.id).sort((a, c) => (a.down ? 1 : 0) - (c.down ? 1 : 0));
-  current = -1; list.innerHTML = "";
-  stations.forEach((s, i) => {
+function renderGrid(){
+  const q = query.toLowerCase();
+  visible = STATIONS.filter(s =>
+    (band.id === "all" || (band.id === "fav" ? favs.has(s.uuid) : s.band === band.id)) &&
+    (!q || (s.name + " " + s.about).toLowerCase().includes(q))
+  ).sort((a, c) => (a.down ? 1 : 0) - (c.down ? 1 : 0));
+
+  $("#listTitle").textContent = q ? `Résultats pour « ${query} »` : band.label.replace("★ ","");
+  $("#listCount").textContent = `${visible.length} radio${visible.length > 1 ? "s" : ""}`;
+  $("#empty").hidden = visible.length > 0;
+  $("#empty").textContent = band.id === "fav" && !q ? "Pas encore de favoris. Touchez l'étoile sur une radio pour l'ajouter." : "Aucune radio trouvée.";
+  grid.innerHTML = "";
+
+  visible.forEach((s, i) => {
+    // Ad 4: a native "station-like" ad tile after the 7th station
+    if (i === 7) grid.appendChild(adTile());
     const li = document.createElement("li");
-    const freq = (88 + (i + 0.5) * (20 / stations.length)).toFixed(1);
-    li.innerHTML = `<button class="st" type="button"><span class="freq mono">${freq}</span><span class="meta"><span class="name"></span><br><span class="tags"></span></span></button>`;
-    li.querySelector(".name").textContent = s.name;
-    li.querySelector(".tags").textContent = s.down ? s.about + " · may be off air" : s.about;
-    li.querySelector("button").onclick = () => tune(i, true);
-    list.appendChild(li);
+    li.className = "st"; li.setAttribute("aria-current", s === current);
+    li.innerHTML = `
+      <button class="st-btn" type="button">
+        <span class="logo"></span>
+        <span class="st-name"></span>
+        <span class="st-about"></span>
+      </button>
+      <button class="fav" type="button" aria-pressed="${favs.has(s.uuid)}" aria-label="Ajouter ${s.name.replace(/"/g,"")} aux favoris">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
+      </button>`;
+    const logo = li.querySelector(".logo");
+    logoInto(logo, s);
+    logo.insertAdjacentHTML("beforeend", `<span class="playing-ov"><span class="eq"><span></span><span></span><span></span><span></span></span></span>`);
+    li.querySelector(".st-name").textContent = s.name;
+    const ab = li.querySelector(".st-about");
+    ab.textContent = s.down ? "Peut-être hors antenne" : s.about;
+    if (s.down) ab.classList.add("down");
+    li.querySelector(".st-btn").onclick = () => play(s);
+    li.querySelector(".fav").onclick = e => {
+      favs.has(s.uuid) ? favs.delete(s.uuid) : favs.add(s.uuid);
+      safeSet("rml-favs", JSON.stringify([...favs]));
+      e.currentTarget.setAttribute("aria-pressed", favs.has(s.uuid));
+      renderNav(); if (band.id === "fav") renderGrid();
+    };
+    grid.appendChild(li);
   });
-  statusEl.textContent = `${stations.length} stations on the ${b.label} band.`;
-  moveNeedle(0);
 }
 
-function moveNeedle(i){
-  const pct = stations.length ? ((i + 0.5) / stations.length) * 100 : 0;
-  $("#needle").style.left = `calc(${pct}% - 1.5px)`;
+function adTile(){
+  const li = document.createElement("li");
+  li.className = "st ad-tile";
+  li.innerHTML = `<a class="st-btn store" href="${APP_STORE_URL}" target="_blank" rel="noopener">
+      <span class="logo"><span class="tag">Pub</span><img src="img/icon.png" alt=""></span>
+      <span class="st-name">FitnessNoobies</span>
+      <span class="st-about">Votre coach sport · iPhone</span></a>`;
+  return li;
 }
 
+// ---------- playback ----------
 function setPlaying(on){
   document.body.classList.toggle("playing", on);
   $("#icon").innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
-  $("#play").setAttribute("aria-label", on ? "Pause" : "Play");
-  $("#onairText").textContent = on ? "On air" : "Off air";
+  $("#play").setAttribute("aria-label", on ? "Pause" : "Lecture");
+  $("#pState").textContent = on ? "En direct" : (current ? "En pause" : "Prêt");
 }
 
-function tune(i, play){
-  if (i < 0 || i >= stations.length) return;
-  current = i;
-  const s = stations[i];
-  list.querySelectorAll(".st").forEach((el, j) => el.setAttribute("aria-current", j === i));
-  moveNeedle(i);
-  $("#nowTitle").textContent = s.name;
-  $("#nowLabel").textContent = band.label;
+function markCurrent(){
+  grid.querySelectorAll(".st:not(.ad-tile)").forEach((li, i) => li.setAttribute("aria-current", visible[i] === current));
+}
+
+let fails = 0;
+function play(s){
+  current = s;
+  markCurrent();
+  $("#pTitle").textContent = s.name;
+  logoInto($("#pLogo"), s);
+  statusEl.textContent = "Connexion…";
   audio.src = s.url;
-  if (play) start();
-  // Polite "click" count for the free directory (helps it rank stations).
-  if (s.mirror) fetch(`${s.mirror}/json/url/${s.uuid}`).catch(()=>{});
+  audio.play().catch(e => { if (e.name !== "AbortError") onError(); });
+  if (s.mirror) fetch(`${s.mirror}/json/url/${s.uuid}`).catch(()=>{}); // polite click count
 }
-
-let failCount = 0;
-async function start(){
-  if (current < 0) tune(0, false);
-  statusEl.textContent = "Connecting…";
-  try { await audio.play(); } catch (e) { if (e.name !== "AbortError") onError(); }
+function step(dir){
+  const list = visible.length ? visible : STATIONS;
+  const i = Math.max(0, list.indexOf(current));
+  play(list[(i + dir + list.length) % list.length]);
 }
 function onError(){
-  if (current < 0) return;
-  failCount++;
-  if (failCount >= stations.length) { failCount = 0; statusEl.textContent = "No station on this band answered. Try another band."; setPlaying(false); return; }
-  statusEl.textContent = `“${stations[current].name}” is off air. Trying the next one…`;
-  tune((current + 1) % stations.length, true);
+  if (!current) return;
+  fails++;
+  const list = visible.length ? visible : STATIONS;
+  if (fails >= list.length){ fails = 0; statusEl.textContent = "Aucune radio ne répond. Vérifiez votre connexion."; setPlaying(false); return; }
+  statusEl.textContent = `${current.name} ne répond pas, radio suivante…`;
+  step(1);
 }
 
-audio.addEventListener("playing", () => { failCount = 0; setPlaying(true); statusEl.textContent = `Now playing: ${stations[current].name}`; });
+audio.addEventListener("playing", () => { fails = 0; setPlaying(true); statusEl.textContent = current.about; });
 audio.addEventListener("pause", () => setPlaying(false));
 audio.addEventListener("error", onError);
-
-$("#play").onclick = () => (audio.paused ? start() : audio.pause());
-$("#heroPlay").onclick = () => { start(); $("#tunerTitle").scrollIntoView({ block:"start" }); };
+$("#play").onclick = () => current ? (audio.paused ? play(current) : audio.pause()) : play(visible[0] || STATIONS[0]);
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$("#q").oninput = e => { query = e.target.value.trim(); renderGrid(); };
 const vol = $("#vol");
-vol.value = safeGet("fn-vol") ?? 0.8; audio.volume = +vol.value;
-vol.oninput = () => { audio.volume = +vol.value; safeSet("fn-vol", vol.value); };
+vol.value = safeGet("rml-vol") ?? 0.8; audio.volume = +vol.value;
+vol.oninput = () => { audio.volume = +vol.value; safeSet("rml-vol", vol.value); };
 
-const startBand = BANDS.find(b => b.id === safeGet("fn-band")) || BANDS[0];
-selectBand(startBand);
-refreshFromDirectory().then(ok => { if (ok && current < 0) selectBand(band); });
+renderNav(); renderGrid();
+refreshFromDirectory().then(ok => { if (ok) { renderGrid(); if (current) logoInto($("#pLogo"), current); } });
 </script>
 </body>
 </html>

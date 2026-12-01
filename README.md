@@ -1,6 +1,6 @@
 # Radio Maroc Live
 
-Free live Moroccan radio (25 stations), presented by the **FitnessNoobies** iPhone app.
+Radios marocaines en direct (25 stations), offert par l'app iPhone **FitnessNoobies**.
 
 Live site: https://u6517125897-hue.github.io/radio-maroc-live/
 
