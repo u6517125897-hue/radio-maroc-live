@@ -87,7 +87,7 @@ h1{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin:0
 .st-btn{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .logo{position:relative;aspect-ratio:1;border-radius:var(--radius);background:#fff;overflow:hidden;display:grid;place-items:center;transition:transform .15s}
 .st-btn:hover .logo{transform:translateY(-3px)}
-.logo img{width:78%;height:78%;object-fit:contain}
+.logo img{width:100%;height:100%;object-fit:cover}
 .logo .ini{font-weight:800;font-size:30px;letter-spacing:-.02em;color:#fff}
 .logo .playing-ov{position:absolute;inset:0;background:rgba(10,12,16,.55);display:none;place-items:center}
 .st[aria-current="true"] .logo{outline:3px solid var(--green);outline-offset:2px}
@@ -133,7 +133,7 @@ footer a:hover{color:var(--ink)}
 /* ---------- player ---------- */
 .player{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--player-h);background:#0B0D11;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px}
 .p-logo{width:50px;height:50px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
-.p-logo img{width:80%;height:80%;object-fit:contain}
+.p-logo img{width:100%;height:100%;object-fit:cover}
 .p-logo .ini{font-weight:800;color:#fff;font-size:18px}
 .p-now{min-width:0;flex:1}
 .p-now small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
@@ -303,33 +303,34 @@ const BANDS = [
 
 // Moroccan stations (list from radio-maroc.org). Streams are the broadcasters' own,
 // found in the free Radio Browser directory. "uuid" lets the page fetch each station's
-// latest stream link, logo and health check from Radio Browser on every visit.
+// latest stream link and health check from Radio Browser on every visit.
+// Logos are stored in img/logos/ (150×150 px).
 const STATIONS = [
-  { name:"Hit Radio", band:"hits", about:"Hits pop & urbains", url:"https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3", uuid:"5a23e61f-3313-469d-9346-b07b63ca5b2b" },
-  { name:"Medi1 Hits", band:"hits", about:"Hits internationaux & arabes", url:"https://cdn.live.easybroadcast.io/medi1radio/Hits", uuid:"7401ca62-221f-42eb-9115-5aed9e71dddd" },
-  { name:"U Radio", band:"hits", about:"Pop des années 80 à nos jours", url:"https://uradio-aac.ice.infomaniak.ch/uradio.aac", uuid:"0bb1d938-2f1e-4ff5-8c43-2fa25ae65f68" },
-  { name:"Radio Star Maroc", band:"hits", about:"Pop & hits marocains", url:"https://a2.asurahosting.com:6100/radio.mp3", uuid:"3537590f-8d22-40b9-82d8-cd7dd1a5de44" },
-  { name:"MFM Radio", band:"hits", about:"Hits & musique marocaine", url:"https://a5.asurahosting.com:7980/radio.mp3", uuid:"948f53ca-9253-4383-8339-83aea217ec17" },
-  { name:"Ness Radio", band:"hits", about:"Musique éclectique", url:"https://radio.nessradio.net:8212/nessradio-hd", uuid:"4e98fd49-4a3b-4b9a-b9ad-ec28914a3951" },
-  { name:"R212", band:"hits", about:"Web radio marocaine", url:"https://listen.radioking.com/radio/330070/stream/390475", uuid:"0867f945-ce8d-423f-b4b4-52030b28ad6e" },
-  { name:"Aswat", band:"hits", about:"Pop arabe & classiques", url:"https://broadcast.ice.infomaniak.ch/aswat-high.mp3", uuid:"125ec344-a2a1-4e36-8f66-77401f457d20" },
-  { name:"Skyrock Casablanca", band:"urban", about:"Rap & hip-hop, Casablanca", url:"https://icecast.skyrock.net/s/casa_aac_64k", uuid:"66c753bc-f48c-4ad9-bdea-b272c7125fa8" },
-  { name:"Rap Lbeldi Maroc", band:"urban", about:"Rap marocain FR & AR", url:"https://stream.zeno.fm/ivdufrl7q0quv", uuid:"6a11c952-ea0c-4887-99a3-96b0139ee3fc" },
-  { name:"DJ Tekness Mixes", band:"urban", about:"House & techno marocaine", url:"https://stream.zeno.fm/xcmv558wquhvv", uuid:"a1506bae-2b7d-439b-97d2-b733efbce499" },
-  { name:"Tarab Radio", band:"chaabi", about:"Tarab & oldies", url:"https://stream.zeno.fm/fy8achbq97zuv", uuid:"26c23dc4-1b31-473c-a9c4-746d9c7ae77b" },
-  { name:"Medi1 Tarab", band:"chaabi", about:"Tarab oriental", url:"https://cdn.live.easybroadcast.io/medi1radio/Tarab", uuid:"2067f466-399f-440b-9b32-70d8832eb46b" },
-  { name:"Yabiladi Chaabi", band:"chaabi", about:"Chaabi non-stop", url:"https://radio.yabiladi.com:8102/;stream.mp3", uuid:"9d874da9-550c-4176-a595-8ee83e0c72bc" },
-  { name:"Zine Bladi", band:"chaabi", about:"Classiques marocains", url:"https://asmaki.ma:8000/radio.mp3", uuid:"e68ac2a4-9abc-4eea-a390-b0426864e503" },
-  { name:"Chada FM", band:"chaabi", about:"Musique marocaine & arabe", url:"https://stream.bodkas.com/playlist?id=chadafmradio", uuid:"f622d310-df86-4ffb-850e-4941e364c22b" },
-  { name:"Adwaa FM", band:"chaabi", about:"Musique marocaine", url:"https://stream.zeno.fm/5bxh2nh0x1zuv", uuid:"13d978d5-c986-476d-9434-12d29c98a592" },
-  { name:"Radio Azawan", band:"amazigh", about:"Musique amazighe", url:"https://az-maroc.ice.infomaniak.ch/az-maroc-128.mp3", uuid:"49545fc3-653c-4e36-b250-359024629b45" },
-  { name:"Radio Atbir", band:"amazigh", about:"Chansons amazighes du Souss", url:"https://stream-156.zeno.fm/bqdbb6hd0neuv?zs=VGAZo-zKSX-08bLa8RiUVg", uuid:"b02d5054-6f8e-474e-84e3-960ae08dae8e" },
-  { name:"Radio Mars", band:"talk", about:"Radio 100% sport", url:"https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", uuid:"f437a938-2f30-4109-8f52-cbb599e11b03" },
-  { name:"Med Radio", band:"talk", about:"Infos & débats", url:"https://medradio.ice.infomaniak.ch/medradio-128.mp3", uuid:"a5acbf43-ebe5-41b9-aba0-a21388484e39" },
-  { name:"Atlantic Radio", band:"talk", about:"Infos, économie & musique", url:"https://atlantic-sonic.nindohost.net:9300/stream", uuid:"59e32ce5-1f43-4062-b244-efea57ba40cf" },
-  { name:"Medina FM", band:"talk", about:"Débats & musique marocaine", url:"https://medinafm.ice.infomaniak.ch/medinafm-64.mp3", uuid:"0502df2d-a93e-4d8a-8547-ae9d341a1128" },
-  { name:"CAP Radio", band:"talk", about:"Infos & musique", url:"https://listen.radioking.com/radio/710810/stream/776366", uuid:"ee24e505-e4e1-4a52-b036-544358008808" },
-  { name:"Radio Manarat", band:"talk", about:"Culture & éducation", url:"https://listen.radioking.com/radio/252934/stream/297385", uuid:"2c260d07-110c-473c-8a7f-df4b937b31a8" }
+  { name:"Hit Radio", logo:"img/logos/hit-radio.png", band:"hits", about:"Hits pop & urbains", url:"https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3", uuid:"5a23e61f-3313-469d-9346-b07b63ca5b2b" },
+  { name:"Medi1 Hits", logo:"img/logos/medi1-hits.png", band:"hits", about:"Hits internationaux & arabes", url:"https://cdn.live.easybroadcast.io/medi1radio/Hits", uuid:"7401ca62-221f-42eb-9115-5aed9e71dddd" },
+  { name:"U Radio", logo:"img/logos/u-radio.png", band:"hits", about:"Pop des années 80 à nos jours", url:"https://uradio-aac.ice.infomaniak.ch/uradio.aac", uuid:"0bb1d938-2f1e-4ff5-8c43-2fa25ae65f68" },
+  { name:"Radio Star Maroc", logo:"img/logos/radio-star-maroc.png", band:"hits", about:"Pop & hits marocains", url:"https://a2.asurahosting.com:6100/radio.mp3", uuid:"3537590f-8d22-40b9-82d8-cd7dd1a5de44" },
+  { name:"MFM Radio", logo:"img/logos/mfm-radio.png", band:"hits", about:"Hits & musique marocaine", url:"https://a5.asurahosting.com:7980/radio.mp3", uuid:"948f53ca-9253-4383-8339-83aea217ec17" },
+  { name:"Ness Radio", logo:"img/logos/ness-radio.png", band:"hits", about:"Musique éclectique", url:"https://radio.nessradio.net:8212/nessradio-hd", uuid:"4e98fd49-4a3b-4b9a-b9ad-ec28914a3951" },
+  { name:"R212", logo:"img/logos/r212.png", band:"hits", about:"Web radio marocaine", url:"https://listen.radioking.com/radio/330070/stream/390475", uuid:"0867f945-ce8d-423f-b4b4-52030b28ad6e" },
+  { name:"Aswat", logo:"img/logos/aswat.png", band:"hits", about:"Pop arabe & classiques", url:"https://broadcast.ice.infomaniak.ch/aswat-high.mp3", uuid:"125ec344-a2a1-4e36-8f66-77401f457d20" },
+  { name:"Skyrock Casablanca", logo:"img/logos/skyrock-casablanca.jpg", band:"urban", about:"Rap & hip-hop, Casablanca", url:"https://icecast.skyrock.net/s/casa_aac_64k", uuid:"66c753bc-f48c-4ad9-bdea-b272c7125fa8" },
+  { name:"Rap Lbeldi Maroc", logo:"img/logos/rap-lbeldi-maroc.jpg", band:"urban", about:"Rap marocain FR & AR", url:"https://stream.zeno.fm/ivdufrl7q0quv", uuid:"6a11c952-ea0c-4887-99a3-96b0139ee3fc" },
+  { name:"DJ Tekness Mixes", logo:"img/logos/dj-tekness-mixes.jpg", band:"urban", about:"House & techno marocaine", url:"https://stream.zeno.fm/xcmv558wquhvv", uuid:"a1506bae-2b7d-439b-97d2-b733efbce499" },
+  { name:"Tarab Radio", logo:"img/logos/tarab-radio.png", band:"chaabi", about:"Tarab & oldies", url:"https://stream.zeno.fm/fy8achbq97zuv", uuid:"26c23dc4-1b31-473c-a9c4-746d9c7ae77b" },
+  { name:"Medi1 Tarab", logo:"img/logos/medi1-tarab.png", band:"chaabi", about:"Tarab oriental", url:"https://cdn.live.easybroadcast.io/medi1radio/Tarab", uuid:"2067f466-399f-440b-9b32-70d8832eb46b" },
+  { name:"Yabiladi Chaabi", logo:"img/logos/yabiladi-chaabi.png", band:"chaabi", about:"Chaabi non-stop", url:"https://radio.yabiladi.com:8102/;stream.mp3", uuid:"9d874da9-550c-4176-a595-8ee83e0c72bc" },
+  { name:"Zine Bladi", logo:"img/logos/zine-bladi.png", band:"chaabi", about:"Classiques marocains", url:"https://asmaki.ma:8000/radio.mp3", uuid:"e68ac2a4-9abc-4eea-a390-b0426864e503" },
+  { name:"Chada FM", logo:"img/logos/chada-fm.png", band:"chaabi", about:"Musique marocaine & arabe", url:"https://stream.bodkas.com/playlist?id=chadafmradio", uuid:"f622d310-df86-4ffb-850e-4941e364c22b" },
+  { name:"Adwaa FM", logo:"img/logos/adwaa-fm.png", band:"chaabi", about:"Musique marocaine", url:"https://stream.zeno.fm/5bxh2nh0x1zuv", uuid:"13d978d5-c986-476d-9434-12d29c98a592" },
+  { name:"Radio Azawan", logo:"img/logos/radio-azawan.png", band:"amazigh", about:"Musique amazighe", url:"https://az-maroc.ice.infomaniak.ch/az-maroc-128.mp3", uuid:"49545fc3-653c-4e36-b250-359024629b45" },
+  { name:"Radio Atbir", logo:"img/logos/radio-atbir.png", band:"amazigh", about:"Chansons amazighes du Souss", url:"https://stream-156.zeno.fm/bqdbb6hd0neuv?zs=VGAZo-zKSX-08bLa8RiUVg", uuid:"b02d5054-6f8e-474e-84e3-960ae08dae8e" },
+  { name:"Radio Mars", logo:"img/logos/radio-mars.png", band:"talk", about:"Radio 100% sport", url:"https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", uuid:"f437a938-2f30-4109-8f52-cbb599e11b03" },
+  { name:"Med Radio", logo:"img/logos/med-radio.png", band:"talk", about:"Infos & débats", url:"https://medradio.ice.infomaniak.ch/medradio-128.mp3", uuid:"a5acbf43-ebe5-41b9-aba0-a21388484e39" },
+  { name:"Atlantic Radio", logo:"img/logos/atlantic-radio.png", band:"talk", about:"Infos, économie & musique", url:"https://atlantic-sonic.nindohost.net:9300/stream", uuid:"59e32ce5-1f43-4062-b244-efea57ba40cf" },
+  { name:"Medina FM", logo:"img/logos/medina-fm.png", band:"talk", about:"Débats & musique marocaine", url:"https://medinafm.ice.infomaniak.ch/medinafm-64.mp3", uuid:"0502df2d-a93e-4d8a-8547-ae9d341a1128" },
+  { name:"CAP Radio", logo:"img/logos/cap-radio.png", band:"talk", about:"Infos & musique", url:"https://listen.radioking.com/radio/710810/stream/776366", uuid:"ee24e505-e4e1-4a52-b036-544358008808" },
+  { name:"Radio Manarat", logo:"img/logos/radio-manarat.png", band:"talk", about:"Culture & éducation", url:"https://listen.radioking.com/radio/252934/stream/297385", uuid:"2c260d07-110c-473c-8a7f-df4b937b31a8" }
 ];
 const MIRRORS = ["https://de1.api.radio-browser.info","https://fi1.api.radio-browser.info","https://de2.api.radio-browser.info"];
 // Logo tile colours used when a station has no logo.
@@ -379,7 +380,6 @@ async function refreshFromDirectory(){
         const x = info[s.uuid]; if (!x) continue;
         const fresh = x.url_resolved || x.url;
         if (fresh && fresh.startsWith("https://")) s.url = fresh;
-        if (x.favicon && x.favicon.startsWith("https://")) s.logo = x.favicon;
         s.down = x.lastcheckok === 0;
         s.mirror = m;
       }
