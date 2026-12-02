@@ -2,8 +2,8 @@
 /* ===== Settings you can edit ===== */
 const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6812446704?ct=radio-site&mt=8";
 
-// Telegram channel link, e.g. "https://t.me/radiomarocLive". Empty = Telegram links stay hidden.
-const TELEGRAM_URL = "";
+// OneLanguage Telegram channel (German word of the day). Empty = Telegram links stay hidden.
+const TELEGRAM_URL = "https://t.me/almania_A1_B2";
 
 // OneLanguage links get this tag so visits from the radio site can be recognised.
 const ONELANGUAGE_REF = "utm_source=radio-maroc-live&utm_medium=referral";
